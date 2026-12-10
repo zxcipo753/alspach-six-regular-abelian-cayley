@@ -1,0 +1,731 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=0.95in,right=0.95in,top=0.9in,bottom=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,xcolor,placeins}
+\usepackage[tableposition=top]{caption}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!45!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Hamilton decompositions of six-regular abelian Cayley graphs},
+  pdfauthor={Qian Peng and Peiwei Wu}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\Circ}{\operatorname{Circ}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\hex}[1]{\texttt{\scriptsize #1}}
+\raggedbottom
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\title{Hamilton decompositions of six-regular\\abelian Cayley graphs}
+\author{Qian Peng\thanks{Corresponding author.
+\href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}
+\qquad Peiwei Wu}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Alspach conjectured in 1984 that every connected $2k$-regular Cayley graph on a finite abelian group decomposes into $k$ edge-disjoint Hamilton cycles. While the conjecture is settled for $k\le 2$ and for odd-order abelian groups at $k=3$, even-order six-regular abelian Cayley graphs have remained open in general. We prove the conjecture completely at valency six: every connected simple six-regular Cayley graph $\Cay(A,S)$ on a finite abelian group $A$ decomposes into three edge-disjoint Hamilton cycles.
+
+The proof treats all four possible involution counts $|S\cap A[2]|\in\{0,2,4,6\}$. Six involutions give ten graph isomorphism classes in $\mathbb{F}_2^r$ ($3\le r\le 6$), and four involutions follow at every order from a mirror-extension lemma for transverse quartic fibres of order at most $16$. For two involutions, whenever both non-involution directions generate subgroups of order exceeding $16$ with the involution subgroup $E\cong C_2\times C_2$, quotienting by $E$ reduces the problem to a general twisted $C_4$-bundle theorem over two Hamilton cycles on $N\ge 5$ fibres; capping one cut cycle yields the third Hamilton cycle outright, and mixed-cut two-layer insertion reduces the residual quartic normal form $F(k,l;p,q)$ to $112$ finite seeds. For involution-free presentations, we first resolve all connected six-regular circulants and the unrestricted doubled-triangle three-sheet quotient, reducing every remaining noncyclic presentation to a cyclic subgroup $K$ with $A/K\in\{C_2,C_4,C_2\times C_2\}$ and double-containment at each direction. Although $\dim_{\mathbb{F}_2}(A/2A)=3$ obstructs both lifting from the doubled $3$-cube and ordinary edge-disjoint square switches on natural direction factors, alternating layer-strip switching combined with differently shifted horizontal squares and a coherent recoloured-edge or opposite-cyclic-order finish switch resolves all remaining branches unconditionally.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Throughout this paper, $A$ denotes a finite abelian group written additively, $S=-S\subseteq A\setminus\{0\}$ is an inverse-closed generating set of size six, and $\Cay(A,S)$ is the connected simple six-regular Cayley graph whose edges are unordered pairs $\{x,x+s\}$ ($x\in A$, $s\in S$). We distinguish carefully throughout between simple inverse-closed Cayley graphs and direction-labelled quotient multigraphs: in a simple Cayley graph, $r$ distinct involutions ($2i=0$) and $t$ non-involution inverse pairs $\{s,-s\}$ ($2s\neq 0$) yield degree $r+2t$, with each involution contributing one perfect matching and each non-involution pair contributing a spanning $2$-factor whose components are the cosets of $\langle s\rangle$. Thus $|S|=6$ forces the involution count $r=|S\cap A[2]|$ to lie in $\{0,2,4,6\}$. A \emph{Hamilton decomposition} is a partition of all $3|A|$ edges of $\Cay(A,S)$ into three spanning cycles. When $S$ has no involutions we write $a,b,c$ for one representative of each inverse pair and $d_s=[A:\langle s\rangle]$ for the subgroup index of $\langle s\rangle$ in $A$; when $A=\mathbb{Z}_n$, $d_s=\gcd(n,s)$.
+
+Alspach~\cite{Alspach84} conjectured that every connected $2k$-regular Cayley graph on a finite abelian group has a Hamilton decomposition, paralleling Bermond's conjecture~\cite{Bermond78} on Cartesian products. Valency two is immediate, and Bermond, Favaron, and Mah\'eo~\cite{BFM89} settled valency four (with the simple-graph involution convention further treated in~\cite[Theorem~3.6]{FLL96} and~\cite[Theorem~1.3]{ABD12}). Cartesian-product theorems of Aubert and Schneider~\cite{AS82}, Alspach, Bermond, and Sotteau~\cite{ABS90}, and Stong~\cite{Stong91} establish infinite families of six-regular examples---indeed, a single graph such as $C_4\square C_4\square C_4$ admits abelian Cayley presentations with $0$, $2$, $4$, and $6$ involutions depending on how many $C_4$ factors are presented on $C_2^2$ rather than $C_4$. Liu~\cite{Liu94,Liu96,Liu03} proved Hamilton decomposability for minimal generating sets at odd order and \emph{strongly minimal} generating sets at even order (requiring $2s\notin\langle T\setminus\{s\}\rangle$ for every inverse-pair representative $s\in T$). Note that a generating triple $a,b,c$ with $\dim_{\mathbb{F}_2}(A/2A)=3$ is always an ordinary minimal generating set, yet need not satisfy strong minimality (for example, $C_{2p}\times C_2^2$ with $2a=2b=2c$). Fan, Lick, and Liu~\cite[Theorem~3.15]{FLL96} handled pseudo-Cartesian products over an odd-order generator $s_i$ of index at least $9$ whose outside quotient images have order at least $3$; this is structurally disjoint from our two-involution bundle theorem (Lemma~\ref{lem:bundle}), whose fibre is the even-order group $E\cong C_2\times C_2$ carrying non-rotational reflection shifts $I$ and $J$.
+
+For six-regular graphs, Dean~\cite{Dean06,Dean07} resolved every six-regular circulant containing a generating jump and every odd-order six-regular circulant; Alspach, Dyer, and Kreher~\cite[\S4, following Theorem~4.6]{ADK06} highlighted the even-order, no-unit circulants left open by~\cite{Dean06,Dean07} (their subsequent remark on even orders concerns $n$-isofactorizations rather than Hamilton decompositions). Westlund, Liu, and Kreher~\cite{WLK09} settled all connected six-regular abelian Cayley graphs of odd order. At even order, Westlund proved two key criteria:
+\begin{itemize}
+\item In~\cite{Westlund12} (see also~\cite[Theorem~4.1.5 and Corollary~4.1.7]{Westlund10}), if $S=\{\pm a,\pm b,\pm c\}$ has $[A:\langle c\rangle]=2$ \emph{and} the complementary pair generates $A$ ($A=\langle a,b\rangle$), then $\Cay(A,S)$ has a Hamilton decomposition. We note that Kreher's 26~September~2011 project page~\cite[Theorem~5 and ref.~12]{Kreher11} reported a broader cyclic-index-two statement citing a preprint of~\cite{Westlund12}, whereas the published article~\cite{Westlund12} expressly assumes $A=\langle a,b\rangle$. We therefore make no separate priority claim for the cyclic-index-two conclusion alone, and supply complete checkable proofs for all index-two cases whose complementary pair generates a proper subgroup.
+\item In~\cite{Westlund14} (and~\cite[Chapter~5]{Westlund10}), for an even-order group $A$ and an involution-free connection set $S=\{\pm s_1,\pm s_2,\pm s_3\}$, if some $s_i$ satisfies both $2s_j\notin\langle s_i\rangle$ for both $j\neq i$ (so the direction-labelled quotient multigraph $\Cay(A/\langle s_i\rangle,\{\pm\bar s_j,\pm\bar s_k\})$ is $4$-regular without loops or doubled involutions, permitting $\bar s_j=\pm\bar s_k$) and $[A:\langle s_i\rangle]\ge 4$ (excluding the doubled triangle $\Cay(\mathbb{Z}_3,\{\pm 1,\pm 1\})$), then $\Cay(A,S)$ has a Hamilton decomposition.
+\end{itemize}
+In~\cite[Chapter~6]{Westlund10}, Westlund treated the doubled-triangle quotient when the other two cyclic subgroups have even index~\cite[Lemma~6.1.1]{Westlund10} and posed the unrestricted three-sheet case as Open Problem~1. At higher valencies, results are known for prime-squared orders~\cite{ABK13}, Paley graphs~\cite{ABD12}, and basis-plus-one connection sets on $\mathbb{F}_p^r$~\cite[Theorem~4.5]{ACK13}. By contrast, Alspach's Research Problem~3~\cite{Alspach81} on prescribed cycle lengths concerns complete graphs (settled by Bryant, Horsley, and Pettersson~\cite{BHP14}; see~\cite{BM09} for low-degree circulants); a universal prescribed-length analogue for abelian Cayley graphs fails already for triangles in $C_3\square C_4$ ($4$ triangles against $8$ required) and $C_3\square C_4\square C_4$ ($16$ against $48$).
+
+Our main theorem resolves Alspach's conjecture at valency six in complete generality.
+
+\begin{theorem}\label{thm:main}
+Every connected simple six-regular Cayley graph $\Cay(A,S)$ on a finite abelian group $A$ decomposes into three edge-disjoint Hamilton cycles.
+\end{theorem}
+
+Table~\ref{tab:overview} displays the exact case architecture of the proof across all four involution counts.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Structure of the proof of Theorem~\ref{thm:main} by involution count $|S\cap A[2]|$.}
+\label{tab:overview}
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{12.8cm}@{}}
+\toprule
+Involutions & Resolution in this paper (with cited inputs) \\
+\midrule
+$6$ & Classification into $10$ graph isomorphism classes in $\mathbb{F}_2^r$ ($3\le r\le 6$) with explicit Hamilton certificates (Proposition~\ref{prop:sixinv}, Table~\ref{tab:sixinv}). \\
+$4$ & Elementary abelian involution subgroup has order $8$ or $16$; closed at every order and twist by transverse mirror extension (Theorem~\ref{thm:fibres}, Corollary~\ref{cor:fourinv}, Table~\ref{tab:fourinv}). \\
+$2$ & If $\min(|\langle a,E\rangle|,|\langle b,E\rangle|)\le 16$, apply Theorem~\ref{thm:fibres}; otherwise quotient by $E\cong C_2^2$ onto $N\ge 5$ fibres and apply the twisted $C_4$-bundle theorem with $112$ finite seeds (Lemma~\ref{lem:bundle}, Theorem~\ref{thm:twoinv}). \\
+$0$ & Odd order~\cite{WLK09}; all circulants (Theorems~\ref{thm:gcd2}--\ref{thm:circulants}); pairwise-generating triples (Theorem~\ref{thm:pairwise}); doubled-triangle three-sheet presentations (Proposition~\ref{prop:noncyclic3}); noncyclic odd part and cyclic Sylow $2$-subgroup (Corollary~\ref{cor:sylow}); all residual noncyclic quotients $A/\langle a\rangle\in\{C_2,C_4,C_2\times C_2\}$ via layer-strip switching and parity-changing finish switches (Theorem~\ref{thm:zeroinv}, Section~\ref{sec:noncyclic}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Quartic fibres, mirror-extendable layers, and four involutions}\label{sec:fibres}
+
+Remove one non-involution inverse pair $\{c,-c\}$ from $S$ and write $U=S\setminus\{c,-c\}$, $H=\langle U\rangle$, $w=|H|$, $m=[A:H]$, and $t=mc\in H$. Every element of $A$ has a unique expression $x+\ell c$ with $x\in H$ and $0\le \ell<m$. For $m\ge 2$, the entire edge set of $\Cay(A,S)$ consists of:
+\begin{enumerate}
+\item inside each layer $\ell\in\{0,\dots,m-1\}$, a copy of the quartic fibre $B=\Cay(H,U)$;
+\item for $0\le \ell<m-1$, straight vertical edges joining $(\ell,x)$ to $(\ell+1,x)$ for all $x\in H$;
+\item at the closing seam, twisted edges joining $(m-1,x)$ to $(0,x+t)$ for all $x\in H$.
+\end{enumerate}
+At $m=2$, the two layer matchings are distinct precisely when $t\neq 0$ (if $t=0$ and $m=2$, then $2c=0$ makes $c$ an involution). For $m\ge 3$, the graph is simple for every $t\in H$. If $m=1$, all directions lie in $H$ and there is no layer cut. A simple quartic fibre requires $w\ge 5$. Lifting directly from a quartic decomposition of $B$ fails when the straight $c$-factor splits into $w/\ord(t)$ components (for instance, $16$ vertical $4$-cycles in $C_4\square C_4\square C_4$). Repeating a single layer need not match exit colours to entry colours, whereas inserting a reflected middle copy interchanges the two boundary colourings so that a forward--backward--forward triple reproduces the original boundary bijection.
+
+\begin{lemma}[Inserting two layers]\label{lem:mirror}
+Let $m\ge 2$ in the fibre decomposition above, and cut one layer open, retaining an incoming stub and an outgoing stub at each vertex of the layer. Call the layer \emph{transverse} in a given Hamilton decomposition if, for each colour, every connected component inside the layer (including isolated vertices) has exactly one incoming stub and one outgoing stub. If a starting decomposition with $m$ layers has a transverse layer, then the same quartic fibre $B$ and twist $t$ admit a Hamilton decomposition with $m+2h$ layers for every integer $h\ge 0$.
+\end{lemma}
+
+\begin{proof}
+Index coordinates so that the transverse layer is layer $0$, and record the colours on its incoming and outgoing stubs as functions $p,q:H\to\{0,1,2\}$ (at the closing seam, $p(x)$ is the colour of the edge leaving $(m-1,x-t)$). For each fixed colour, the horizontal edges of layer $0$ together with its stubs partition $H$ into vertex-disjoint paths (an isolated vertex with both stubs of that colour counts as a length-$0$ path), each having one incoming stub and one outgoing stub; these paths induce a bijection $P$ from that colour's incoming stubs to its outgoing stubs.
+
+Replace layer $0$ by three copies carrying the identical horizontal edges and colours, give the three copies the respective side-colour pairs $(p,q)$, $(q,p)$, $(p,q)$, and join equal vertex labels across the two new internal seams. Each internal seam edge receives a single well-defined colour from $q$ (first seam) or $p$ (second seam). The middle copy traverses the same horizontal paths in reverse, inducing $P^{-1}$. Every incoming stub of a given colour enters a unique path in the first copy, traverses the corresponding path backwards in the middle copy, and traverses the corresponding path forwards in the third copy, exiting at its original destination because $P P^{-1} P=P$. Every horizontal path across all three copies appears in exactly one such triple, so no detached closed component is created. Contracting each triple back to its original path recovers the original single spanning cycle in that colour, and every new vertex has degree $2$ in each colour. Every internal and seam edge has a unique colour, and the closing translation $t$ still occurs exactly once (including when $m=2$, where the two original sides are distinct matchings). The first of the three copies remains transverse, so iterating this operation yields $m+2h$ layers for every $h\ge 0$.
+\end{proof}
+
+\begin{theorem}[All quartic fibres through order 16]\label{thm:fibres}
+If $w=|H|\le 16$, then $\Cay(A,S)$ has a Hamilton decomposition for every admissible layer count $m\ge 1$ and twist $t\in H$.
+\end{theorem}
+
+\begin{proof}
+For $m=1$ we have $|A|=w\le 16$, covered by the finite census of Section~\ref{sec:census}. For $m\ge 2$, the symmetry orbit enumeration of Section~\ref{sec:census} classifies all connected simple quartic fibres on finite abelian groups of order $5\le w\le 16$ into $53$ representatives, with counts by fibre order $w=5,\dots,16$ equal to
+\[
+  1,\ 1,\ 1,\ 7,\ 3,\ 3,\ 2,\ 10,\ 3,\ 4,\ 6,\ 12.
+\]
+For each representative and every $t\in H$, the smallest admissible starting lengths of each parity are $(m=2,3)$ when $t\neq 0$ and $(m=3,4)$ when $t=0$. The standalone verifier \texttt{verifiers/verify\_baseline.py} stores and explicitly checks all $\sum 2w = 1{,}300$ starting Hamilton decompositions, confirming that each is a valid decomposition and is transverse at layer $0$. Lemma~\ref{lem:mirror} covers all larger $m$ of both parities (for unbounded $m$), and applying the group automorphism $(U,t)\mapsto(\phi(U),\phi(t))$ transports every twist $t\in H$ across the group-automorphism orbit of the connection set.
+\end{proof}
+
+\begin{corollary}[Four involutions at every order]\label{cor:fourinv}
+Every connected simple six-regular abelian Cayley graph whose connection set contains exactly four involutions has a Hamilton decomposition, at every order and for every twist.
+\end{corollary}
+
+\begin{proof}
+Write $S=\{\pm c,i_1,i_2,i_3,i_4\}$ and $H=\langle i_1,i_2,i_3,i_4\rangle$. Since $H$ is an elementary abelian $2$-group containing four distinct nonzero elements, its rank is $3$ or $4$, so $w=|H|\in\{8,16\}$. Note that $m=1$ is impossible because $c$ cannot lie in an exponent-$2$ group. Theorem~\ref{thm:fibres} covers every remaining configuration.
+\end{proof}
+
+To make Corollary~\ref{cor:fourinv} directly reproducible independently of the full $1{,}300$-seed archive, encode $\mathbb{F}_2^r$ by binary integers with XOR addition. Up to $\GL(r,2)$ there are three quartic involution sets $U$: in rank $3$, $\{1,2,3,4\}$ (fourth element of weight $2$, twist orbits $0,1,4,5$) and $\{1,2,4,7\}$ (fourth element of weight $3$, twist orbits $0,1,3$); in rank $4$, $\{1,2,4,8\}$ (twist orbits $0,1,3,7,15$ by weight). Label vertices by $\ell w+x$ ($0\le \ell<m$, $0\le x<w$), write each unordered edge with smaller endpoint first, and sort edges lexicographically starting at index $0$. Each hexadecimal certificate in Table~\ref{tab:fourinv} encodes $\sum_{e} c_e 3^e$ ($c_e\in\{0,1,2\}$) using $3wm$ ternary digits (zero-padded at the most significant end); wrapped two-line hexadecimal strings are concatenated directly without spaces. Every displayed entry in Table~\ref{tab:fourinv} is parsed from the manuscript source and verified directly by \texttt{verifiers/verify\_baseline.py} for Hamiltonicity and layer-$0$ transversality.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Transverse Hamilton certificates covering all four-involution fibres and twists (Corollary~\ref{cor:fourinv}); wrapped two-line hexadecimal strings are concatenated directly.}
+\label{tab:fourinv}
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+$U$ & $t$ & Even $m$ & Certificate (even $m$) & Certificate ($m=3$) \\
+\midrule
+$1,2,3,4$ & $0$ & $4$ & \hex{a9fad2db6f4c00bb1f2de2b4da07b435582078} & \hex{1c847a14c56f8b08d4f7047c1fcea} \\
+$1,2,3,4$ & $1$ & $2$ & \hex{78c6d671ea48ce46ce2} & \hex{ee87b1071276b6fa56db8aa0d466} \\
+$1,2,3,4$ & $4$ & $2$ & \hex{dad02432debe38d73d8} & \hex{10256f1e886f68eb6543b2ee7e9c2} \\
+$1,2,3,4$ & $5$ & $2$ & \hex{4c91d040860fa705894} & \hex{1b7f5dc4ed30dee4aa2dad89f6434} \\
+$1,2,4,7$ & $0$ & $4$ & \hex{3ff718237140ac6e82a08b9b37a70e37ff14d6} & \hex{2f65bf747d5a663557c058217d7b6} \\
+$1,2,4,7$ & $1$ & $2$ & \hex{dfabac5b76cfbc895e4} & \hex{217f0943d80f6f87b5f44901cdb3e} \\
+$1,2,4,7$ & $3$ & $2$ & \hex{4ebee2dc1d598016c7e} & \hex{3348e00c0d51c89aff86bd38101f4} \\
+$1,2,4,8$ & $0$ & $4$ & \hex{1372b102e3a55bd91081d0690a7cec5e9e87ac}\newline\hex{c3c814698d9cb5b4f8f447c449b40e4b781f1c} & \hex{33582a4f3a90d381f8ff1725dec3214d}\newline\hex{5b3e6d31b95dbdfa3920b72e2} \\
+$1,2,4,8$ & $1$ & $2$ & \hex{b85e957c8e9dcee838068070527b203a241d5a} & \hex{c3786b91659c2e0b3809b909c846d428}\newline\hex{19519292b4adfdd4f863fd57e} \\
+$1,2,4,8$ & $3$ & $2$ & \hex{f052234f4a74ddd4aba72b1df435a98a579866} & \hex{16218a1d4d9c2ed7aa29f6e78537c984}\newline\hex{8ca6e9b929b5a9a6a696ef9ac} \\
+$1,2,4,8$ & $7$ & $2$ & \hex{e2729437137fbc44185a8264f882b9c8dbc024} & \hex{110042d4aa142c7593bef805bf88c7ff}\newline\hex{347a321b6881dba857ebbe66ec} \\
+$1,2,4,8$ & $15$ & $2$ & \hex{10156a4c455a0f9feaa6c40e3b2df4386d381f8} & \hex{cc40c02871b55378d785bb1860122ea8}\newline\hex{27d66650dc1c65b3f7ec832c} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Six involutions and all two-involution presentations}\label{sec:sixtwo}
+
+\begin{proposition}[Classification for six involutions]\label{prop:sixinv}
+Up to graph isomorphism, there are exactly ten connected simple six-regular abelian Cayley graphs whose connection set consists of six involutions, represented once each in Table~\ref{tab:sixinv}. Every one of them admits a Hamilton decomposition.
+\end{proposition}
+
+\begin{proof}
+Since six involutions generate $A$, we have $A\cong\mathbb{F}_2^r$ with $3\le r\le 6$. Viewing the six distinct nonzero directions as the columns of a surjection $L:\mathbb{F}_2^6\to\mathbb{F}_2^r$, two ordered lists have the same relation code $\ker L\subset\mathbb{F}_2^6$ if and only if they differ by an element of $\GL(r,2)$. Linear-equivalence classes of $S$ therefore correspond to $S_6$-orbits of $(6-r)$-dimensional binary codes $\ker L$ of minimum weight at least $3$, and the setwise stabilizer of $S$ in $\GL(r,2)$ is isomorphic to the coordinate-permutation stabilizer of $\ker L$ in $S_6$.
+\begin{itemize}
+\item For $r=3$, choosing six of the seven nonzero vectors in $\mathbb{F}_2^3$ yields one $\GL(3,2)$-orbit of size $\binom{7}{6}=7$ ($K_8$ minus a perfect matching).
+\item For $r=4$, $\dim(\ker L)=2$ and the three nonzero codewords $u,v,u+v$ have weights summing to twice the size of their union support, at most $12$. With minimum weight at least $3$, the unordered weight triple is one of $(3,3,4)$, $(3,3,6)$, $(3,4,5)$, or $(4,4,4)$ (in the order of Table~\ref{tab:sixinv}). Since $|u\cap v|=(|u|+|v|-|u+v|)/2$, each triple determines a unique $S_6$-orbit; their $S_6$-stabilizer orders are $8,72,12,48$, dividing $|\GL(4,2)|=20{,}160$ to give $2{,}520$, $280$, $1{,}680$, and $420$ labelled sets.
+\item For $r=5$, $\dim(\ker L)=1$ is determined up to $S_6$ by the weight $w\in\{3,4,5,6\}$ of its unique nonzero codeword, with stabilizer orders $w!(6-w)!=36,48,120,720$ dividing $|\GL(5,2)|=9{,}999{,}360$ to give $277{,}760$, $208{,}320$, $83{,}328$, and $13{,}888$.
+\item For $r=6$, $\ker L=\{0\}$ has stabilizer $6!=720$, dividing $|\GL(6,2)|=20{,}158{,}709{,}760$ to give $27{,}998{,}208$ ($Q_6=C_4\square C_4\square C_4$).
+\end{itemize}
+The labelled counts sum to $28{,}586{,}411$ (independently checked by prime-index inclusion--exclusion in Section~\ref{sec:census}).
+
+To upgrade linear equivalence to abstract graph isomorphism, note that different ranks have distinct vertex counts $2^r$, while within a fixed rank the additive characters $x\mapsto(-1)^{v\cdot x}$ ($v\in\mathbb{F}_2^r$) give adjacency eigenvalues $\sum_{s\in S}(-1)^{v\cdot s}=6-2\,\operatorname{wt}(L^{\mathsf{T}}v)$, where $\operatorname{im}(L^{\mathsf{T}})=(\ker L)^\perp$. Because the MacWilliams transform is invertible, the distinct weight distributions of $\ker L$ within ranks $4$ and $5$ induce distinct dual weight distributions and hence distinct adjacency eigenvalue multisets; all ten graphs are therefore pairwise non-isomorphic. Decoding the ternary edge colours from the displayed hexadecimal certificates in Table~\ref{tab:sixinv} ($3\cdot 2^r$ ternary digits, binary vertex labels, lexicographic edge order; verified directly by \texttt{verifiers/verify\_baseline.py}) yields three spanning cycles in every class.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Classification and machine-verified Hamilton certificates for six involutions (Proposition~\ref{prop:sixinv}); the wrapped rank-$6$ hexadecimal string is concatenated directly.}
+\label{tab:sixinv}
+\begin{tabular}{@{}rlr>{\raggedright\arraybackslash}p{6.5cm}@{}}
+\toprule
+Rank & Six directions in $\mathbb{F}_2^r$ & Labelled sets & Hamilton certificate \\
+\midrule
+$3$ & $1,2,3,4,5,6$ & $7$ & \hex{946772ed4} \\
+$4$ & $1,2,3,4,5,8$ & $2{,}520$ & \hex{47738e3cbcfec95782e} \\
+$4$ & $1,2,3,4,8,12$ & $280$ & \hex{3383581d60abd18c110} \\
+$4$ & $1,2,3,4,8,13$ & $1{,}680$ & \hex{3a01c272a02fe63071a} \\
+$4$ & $1,2,4,7,8,11$ & $420$ & \hex{4066eb77824cba42c54} \\
+$5$ & $1,2,3,4,8,16$ & $277{,}760$ & \hex{d746ec7a032caa2fea45b7d0e81d16a390af50} \\
+$5$ & $1,2,4,7,8,16$ & $208{,}320$ & \hex{cfbfac37cf100a155ad3a59f355a9d23e851ea} \\
+$5$ & $1,2,4,8,15,16$ & $83{,}328$ & \hex{93b8025e3bd1c5ae6fe44c21031fc0305fdb02} \\
+$5$ & $1,2,4,8,16,31$ & $13{,}888$ & \hex{baf711d2159953c55dc9b8e423a5e01b3ccd04} \\
+$6$ & $1,2,4,8,16,32$ & $27{,}998{,}208$ & \hex{e1ed699176f7ffd637638381a528a9ac24c356}\newline\hex{eb888115f5d6082e9faeab4e297ddf88fcb316} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+We now settle all two-involution presentations completely. The naive attempt to lift a quotient decomposition modulo $E=\langle i,j\rangle\cong C_2\times C_2$ by single-square switches runs into two obstacles: each lifted Hamilton cycle splits into two $2N$-cycles or four $N$-cycles (since every nonzero element of $E$ has order $2$), while switching one square on a parallel $4$-edge matching produces U-turns rather than a permutation of sheets. Instead, we extract the third Hamilton cycle outright by capping one cut lifted cycle in orthogonal fibre directions at its two ends, and reduce the residual quartic graph to a small normal form.
+
+Let $E=\{0,I,J,I+J\}\cong C_2\times C_2$. A \emph{twisted $E$-bundle} over a $4$-regular base multigraph $C\cup D$ (the edge-disjoint union of two edge-labelled Hamilton cycles $C,D$ on $N$ vertices, where a pair of base vertices may carry parallel labelled edges belonging one to $C$ and one to $D$) has vertex set $V(C)\times E$, carries a fibre $4$-cycle of $I$- and $J$-edges inside $\{v\}\times E$ for every $v\in V(C)$, and replaces each directed base edge $e=(v\to w)$ of $C$ or $D$ by the four-edge translation matching $(v,x)\leftrightarrow(w,x+g_e)$ ($x\in E$) for an arbitrary shift $g_e\in E$. All edge copies are kept distinguished by edge identifier if parallel edges occur in the abstract bundle.
+
+\begin{lemma}[Twisted $C_4$-bundle decomposition]\label{lem:bundle}
+For every $N\ge 5$, every pair of edge-labelled Hamilton cycles $C,D$ on $N$ vertices, and every assignment of shifts $g_e\in E\cong C_2\times C_2$, the resulting six-regular twisted $E$-bundle on $4N$ vertices decomposes into three edge-disjoint Hamilton cycles.
+\end{lemma}
+
+\begin{proof}
+A \emph{cut} of a base cycle refers to one base edge together with its four matching edges upstairs.
+
+\emph{Step 1: Extracting the third Hamilton cycle $H_3$.} Pick one cut of $D$ with endpoints $U,V$. Deleting its four matching edges from the lift of $D$ leaves four vertex-disjoint paths from $\{U\}\times E$ to $\{V\}\times E$, each visiting one vertex per fibre. Because every step along the remaining path of $D$ is a translation in $E$, the path starting at $(U,x)$ ends at $(V,x+s)$ for a single shift $s\in E$ independent of $x$. Adjoin the two $J$-edges in $U$ and the two $I$-edges in $V$ to these four paths. On the four path indices $x\in E$, the $U$-caps pair $x\leftrightarrow x+J$ and the $V$-caps pair $x\leftrightarrow(x+s+I)-s=x+I$, independently of $s\in\{0,I,J,I+J\}$. Because $I$ and $J$ generate $E$, the union of these two matchings is a single $4$-cycle on the four path indices, so $H_3$ is a single Hamilton cycle for every monodromy $s\in E$.
+
+\emph{Step 2: Normal form $F(k,l;p,q)$ of the residual quartic graph.} Choose fibre origins at $U$ and $V$ so that the retained $D$-cut matching between $U$ and $V$ is the identity matching $(U,x)\leftrightarrow(V,x)$. The base cycle $C$ divides into two internally disjoint arcs from $U$ to $V$ of lengths $k,l\ge 1$ with $k+l=N\ge 5$. Orient both arcs from $U$ to $V$ and transport the fibre origin from $U$ successively across the interior fibres of each arc. Since the interiors are disjoint, every cut shift becomes $0$ except the final cuts of the two arcs, whose shifts we denote $p,q\in E$. Because origin translations preserve the fibre directions $I$ and $J$, the residual graph outside $H_3$ is the $4$-regular multigraph $F(k,l;p,q)$ consisting of:
+\begin{enumerate}
+\item the retained identity matching $(U,x)\leftrightarrow(V,x)$, the remaining $I$-matching inside $U$, and the remaining $J$-matching inside $V$;
+\item two arcs of fibres from $U$ to $V$ of lengths $k,l$, each cut carrying shift $0$ except the last cut of each arc (shifts $p,q$);
+\item a complete $I,J$-square in each internal fibre of either arc.
+\end{enumerate}
+When an arc has length $1$, its four matching edges are distinct edge copies in addition to the retained identity matching of item~(1), even if $p=0$.
+
+\emph{Step 3: Mixed-cut two-layer insertion.} In a red/blue Hamilton decomposition of $F(k,l;p,q)$, call a cut of an arc \emph{mixed} if the set $R\subset E$ of red labels at its tail satisfies $1\le |R|\le 3$. Every arc of length at least $3$ has a mixed cut: if two distinct cuts on the same arc lacked red edges, then the nonempty block of internal fibres strictly between them would have no red edge to $\{U,V\}$, contradicting connectivity of red; likewise at most one cut lacks blue.
+
+At any mixed cut of shift $h$, we insert two internal square fibres and replace the cut by three cuts of shifts $0,0,h$ preserving both Hamilton cycles. Let the first new cut keep the original colours (red on $R$). Inside the first new square, partition the four square edges and assign vertex-disjoint paths from incoming labels to outgoing labels according to Table~\ref{tab:bundle-gadget} (where ``pass at $z$'' uses the incoming and outgoing cut edges at $z$ with no square edge). In each row, the four square edges are partitioned into red and blue, the outgoing red and blue labels partition $E$ (colouring the middle identity matching), and within each colour the paths are vertex-disjoint and cover all four vertices of the square. In the second new square, use the \emph{identical} square-edge colours traversed in reverse, returning every incoming label $x$ of either colour back to $x$ before the final shift-$h$ cut, which takes the original colour at $x$. Thus each original cut edge is replaced inside its own cycle by an internally disjoint path with the same endpoints covering all eight new vertices; no detached loop is created, both cycles remain Hamiltonian, the normal form is preserved, and the first of the three new cuts remains mixed.
+
+\begin{table}[htbp]
+\centering\small
+\caption{First-square routing rules for mixed-cut two-layer insertion in Lemma~\ref{lem:bundle}.}
+\label{tab:bundle-gadget}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}p{5.0cm} @{}}
+\toprule
+Red input set $R$ & Red paths & Blue paths \\
+\midrule
+$\{x\}$ ($y=x+I$) & $3$-edge square path $x\to y$ (output $\{y\}$) & single edge $y\to x$, pass at $x+J, x+I+J$ (output $E\setminus\{y\}$) \\
+$|R|=3$ & blue rule above with $x\notin R$ & red rule above with $x\notin R$ \\
+Opposite pair & $I$-matching (output $E\setminus R$) & $J$-matching (output $R$) \\
+Adjacent $\{x,z\}$ ($y=x+I+J$, $w=z+I+J$) & $x\text{--}w\text{--}y$, pass at $z$ (output $\{y,z\}$) & $y\text{--}z\text{--}x$, pass at $w$ (output $\{x,w\}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Step 4: Reduction to $112$ finite seeds.} Up to interchanging the two arcs together with their terminal shifts $(p,q)$, reduce any $(k,l)$ with $k,l\ge 1$ and $k+l\ge 5$ by even decrements on arcs of length $\ge 3$: if one length is $1$, reduce the other to $4$ (even) or $5$ (odd); otherwise keep length $2$ unchanged and reduce every length $\ge 3$ to $3$ (odd) or $4$ (even). Since $k+l\ge 5$ excludes $(2,2)$, sorting the reduced pair yields one of the seven seed pairs
+\[
+  \mathcal{L}=\{(1,4),(1,5),(2,3),(2,4),(3,3),(3,4),(4,4)\},
+\]
+and every arc needing growth starts at reduced length at least $3$. The standalone verifier \texttt{verifiers/verify\_full\_closure.py} constructs and independently verifies (by edge-ID degree-$2$ and full-traversal checks) a red/blue Hamilton decomposition of $F(k_0,l_0;p,q)$ for all $7\times 16=112$ tuples $((k_0,l_0),p,q)\in\mathcal{L}\times E^2$ (the largest graph has $32$ vertices). Iterating Step~3 on any arc needing growth completes the decomposition for all $N\ge 5$.
+\end{proof}
+
+\begin{theorem}[All two-involution presentations]\label{thm:twoinv}
+Every connected simple six-regular abelian Cayley graph $\Cay(A,S)$ whose connection set contains exactly two involutions admits a Hamilton decomposition.
+\end{theorem}
+
+\begin{proof}
+Write $S=\{\pm a,\pm b,i,j\}$ with distinct involutions $i,j$, and set $E=\langle i,j\rangle=\{0,i,j,i+j\}\cong C_2\times C_2$. If $|\langle a,E\rangle|\le 16$, deleting $\{\pm b\}$ leaves a connected simple quartic fibre on $\langle a,E\rangle$ of order at most $16$, covered by Theorem~\ref{thm:fibres}; symmetrically if $|\langle b,E\rangle|\le 16$.
+
+Assume therefore that $|\langle a,E\rangle|>16$ and $|\langle b,E\rangle|>16$. Put $\overline{A}=A/E$ and $N=|\overline{A}|=|A|/4$. Since the quotient map $\langle a,E\rangle\to\langle\bar a\rangle$ has kernel $E$ of order $4$, we obtain
+\[
+  \ord_{\overline{A}}(\bar a)\ge 5,\qquad \ord_{\overline{A}}(\bar b)\ge 5,\qquad N\ge 5.
+\]
+In particular $\bar a$ and $\bar b$ are nonzero non-involutions generating $\overline{A}$.
+\begin{itemize}
+\item If $\bar a\neq\pm\bar b$, then $\Cay(\overline{A},\{\pm\bar a,\pm\bar b\})$ is a connected simple $4$-regular abelian Cayley graph with two genuine non-involution inverse pairs; by Bermond, Favaron, and Mah\'eo~\cite{BFM89}, it decomposes into two edge-disjoint Hamilton cycles $C,D$ on $N$ vertices.
+\item If $\bar a=\pm\bar b$, choose $b'\in\{b,-b\}$ with $\bar b'=\bar a$. Then $\overline{A}=\langle\bar a\rangle\cong C_N$, and we take $C$ (labelled by $\pm a$) and $D$ (labelled by $\pm b'$) to be two labelled copies of the quotient $N$-cycle. Above any directed base edge, the endpoints $x+a$ and $x+b'$ of a vertex $x$ differ by the nonzero element $a-b'\in E$ (since $a\neq\pm b$ in $A$), and $\ord_{\overline{A}}(\bar a)\ge 5$ prevents a base edge from being its own reverse step; hence the two lifted matchings over each base edge are edge-disjoint upstairs in $\Cay(A,S)$.
+\end{itemize}
+Fixing coset representatives $r_v\in A$ ($v\in\overline{A}$), each directed edge $v\to w$ of $C$ or $D$ with step $g\in\{\pm a,\pm b\}$ lifts to the translation matching with shift $r_v+g-r_w\in E$, while the involution edges form the $I,J$-squares $\{r_v+E\}$. Thus $\Cay(A,S)$ is a twisted $E$-bundle over $C\cup D$ on $N\ge 5$ fibres, and Lemma~\ref{lem:bundle} yields three edge-disjoint Hamilton cycles.
+\end{proof}
+
+\section{Circulants, doubled-triangle quotients, and Sylow restrictions}\label{sec:circulants}
+
+We now turn to involution-free connection sets $S=\{\pm a,\pm b,\pm c\}$. For distinct directions $s,d\in\{a,b,c\}$, a \emph{square switch} of colours $(s,d)$ at origin $x\in A$ exchanges the colours $s$ and $d$ on the four edges of the $4$-cycle $(x,x+s,x+s+d,x+d,x)$ (whose four vertices are distinct because $2s,2d\neq 0$ and $s\neq\pm d$). Because $2s\neq 0$, an undirected $s$-edge $\{x,x+s\}$ has a unique \emph{positive tail} $x$. A switch preserves degree $2$ in each colour at every vertex. In colour $s$, it removes the two directed arcs $x\to x+s$ and $x+d\to x+s+d$ and reconnects tails to tails and heads to heads:
+\begin{itemize}
+\item If the two cut $s$-edges belong to distinct cycles, the switch merges them into a single cycle; along a tree of such merges starting from positively oriented $s$-coset cycles, surviving original $+s$ orientations alternate sign across tree edges.
+\item If the two cut $s$-edges belong to the same cycle and point in the \emph{same} traversal direction along it, the switch preserves a single cycle, reversing the traversal direction on one subpath between the cuts while leaving the complementary subpath unchanged.
+\end{itemize}
+Edge-disjoint square switches may be applied simultaneously and analysed independently in each colour in any order.
+
+\begin{theorem}[Pairwise-generating triples]\label{thm:pairwise}
+If $S=\{\pm a,\pm b,\pm c\}$ satisfies $\langle a,b\rangle=\langle a,c\rangle=\langle b,c\rangle=A$, then $\Cay(A,S)$ has a Hamilton decomposition.
+\end{theorem}
+
+\begin{proof}
+Odd order is settled by~\cite{WLK09}, a generating direction by~\cite{Dean06}, and an index-$2$ cyclic subgroup by~\cite{Westlund12} (since the other two directions generate $A$). If some direction $s$ has $[A:\langle s\rangle]\ge 4$, each of the other two directions generates $A/\langle s\rangle$ alone, hence has quotient order at least $4$, and~\cite{Westlund14} applies. The only remaining case has $[A:\langle a\rangle]=[A:\langle b\rangle]=[A:\langle c\rangle]=3$.
+
+The map $A\to A/\langle b\rangle\times A/\langle a\rangle\cong\mathbb{F}_3^2$ is surjective, sending $a,b$ to distinct coordinate axes and $c$ outside both axes. Choosing signs and coordinates so that $a,b,c$ map to $(1,0),(0,1),(1,1)$, the inverse image of each line equals the corresponding cyclic subgroup (by index $3$). The components of colours $a,b,c$ are thus labelled by $y$, $x$, and $x-y\in\mathbb{F}_3$, respectively. Pick one lift in $A$ for each of the three quotient squares: $(a,b)$ at $(0,0)$ with vertices $(0,0),(1,0),(1,1),(0,1)$; $(a,c)$ at $(0,2)$ with vertices $(0,2),(1,2),(2,0),(1,0)$; and $(b,c)$ at $(2,1)$ with vertices $(2,1),(2,2),(0,0),(0,2)$. The twelve quotient edges are distinct unordered edges, so the lifted squares are edge-disjoint. The resulting component links are $\{0,1\},\{0,2\}$ for $a$, $\{0,1\},\{0,2\}$ for $b$, and $\{0,1\},\{1,2\}$ for $c$---each a spanning tree on three components, yielding three Hamilton cycles.
+\end{proof}
+
+\begin{theorem}[Circulants with a jump of gcd two]\label{thm:gcd2}
+Let $n$ be even. Every connected simple six-regular circulant $\Cay(\mathbb{Z}_n,S)$ having a jump $a$ with $d_a=\gcd(n,a)=2$ admits a Hamilton decomposition.
+\end{theorem}
+
+\begin{proof}
+A cyclic group has at most one involution, so $|S|=6$ forces $S=\{\pm a,\pm b,\pm c\}$ to be involution-free. Use~\cite{Dean06} if some $d_s=1$, and~\cite{Westlund12} if $\gcd(d_b,d_c)=1$ (since then $\langle b,c\rangle=\mathbb{Z}_n$). Otherwise $h=\gcd(d_b,d_c)>1$ is odd by $\gcd(2,d_b,d_c)=1$, so $h\ge 3$. For all $s,u\in\mathbb{Z}_n$, $2u\in\langle s\rangle\iff d_s\mid 2u\iff d_s\mid 2d_u$ (using $d_s\mid n$). Neither $d_b$ nor $d_c$ divides $2d_a=4$. If $d_b\ge 4$ and $d_b\nmid 2d_c$,~\cite{Westlund14} applies at $b$ (similarly for $c$), while if $d_b=3$ then $h=3\mid d_c$. Thus $d_b\mid 2d_c$ and $d_c\mid 2d_b$, so the coprime quotients $d_b/h,d_c/h$ both divide $2$. Ordering $d_b\le d_c$ leaves exactly $(d_a,d_b,d_c)=(2,h,h)$ and $(2,h,2h)$.
+
+\emph{Case $(2,h,h)$.} Put $K=\langle a\rangle$, $q=n/2$, and $H=\langle b\rangle=\langle c\rangle$. Because $h$ is odd, $b,c\notin K$ and $a+H$ generates $\mathbb{Z}_n/H$. Parameterize the two $K$-sheets as $ka$ and $b+ka$ ($k\in\mathbb{Z}_q$), noting $h\mid q$. For each sign $\pm c=b+ua$, the shift $u$ is a nonzero multiple of $h$ modulo $q$; both signs cannot lie in $\{\pm h\}\bmod q$ (equal shifts give $2c=0$, opposite shifts give $2b=0$). Choose the sign of $c$ so that $2h\le u\le q-2h$ (hence $q\ge 4h$).
+
+Set $k=2h-1$. For $0\le t<k$, take an $(a,b)$ square at $ta$ if $t$ is even, and an $(a,c)$ square at $ta$ if $t$ is odd. On $K$ the $a$-cuts lie at $0,1,\dots,2h-2$; on $b+K$ they lie at $0,2,\dots,2h-2$ (for $(a,b)$) and at $u+1,u+3,\dots,u+2h-3\in[2h+1,q-3]$ (for $(a,c)$). For each fixed second colour, consecutive squares use side-edge origins at $(t,t+1)$ with $t$ stepping by $2$, so all $2h-1$ squares are edge-disjoint. Indexing $H$-cosets by $t\bmod h$, the $h-1$ odd parameters $t$ form a spanning path on $\mathbb{Z}_h$ (since $\gcd(2,h)=1$), merging colour $c$ into one Hamilton cycle. The $h$ even parameters form the full $h$-cycle of residues: performing all but one merges colour $b$ along a path of even length $h-1$, whose endpoints therefore keep the same surviving $+b$ orientation, so the final switch preserves a single Hamilton cycle. For colour $a$, label each cut on both sheets by its parameter $t\in\{0,\dots,k-1\}$. The cyclic cut order on $K$ has successor $P=(0\,1\,\cdots\,k-1)$, while on $b+K$ the order is $0,2,\dots,2h-2,1,3,\dots,2h-3$, with successor $Q=P^2$. Starting from head $i$ on $K$, travelling forward to tail $P(i)$, crossing to $b+K$, travelling backward to head $Q^{-1}P(i)$, and crossing back induces the single cycle $Q^{-1}P=P^{-1}$, exhausting all intervals on both sheets.
+
+\emph{Case $(2,h,2h)$.} Here $H=\langle b\rangle$ has index $h$, $J=\langle c\rangle=H\cap K$ has index $2h$ (by cyclicity and $h$ odd), and $\ell=|J|$ satisfies $q=h\ell$ and $|H|=2\ell$. If $\ell\le 6$, then $|H|\le 12$ and Theorem~\ref{thm:fibres} applies; assume $\ell\ge 7$. Choose the sign of $c$ so that $c=da$ with $h\le d\le q/2$ and $h\mid d$, and put $r=h-1$.
+
+For $0\le i<r$, take an $(a,b)$ square at $2ia$ on the even sheet $K$, and set $u_i=2i+1$. Define
+\[
+  v_i = \begin{cases} q+u_i-d & \text{if } u_i<h, \\ u_i+d & \text{if } u_i\ge h. \end{cases}
+\]
+Take an $(a,c)$ square cutting $a$ at $u_i a$ and $v_i a$ on $K$, with positive origin $v_i a$ when $u_i<h$ and $u_i a$ when $u_i\ge h$. When $u_i<h$, $u_i\le h-2$ gives $q/2+1\le v_i\le q-2$; when $u_i\ge h$, $2h\le v_i\le q/2+2h-3<q$. Thus all $v_i$ exceed $2h-3$ and are distinct modulo $h$, so all $a$-cuts on $K$ (and on $b+K$) are distinct. The $(a,b)$ side edges use distinct even endpoints $2i,2i+1$, and the positive $c$-edge origins are disjoint consecutive pairs $(v_i,v_i+1)$ (above $q/2$) and $(u_i,u_i+1)$ (at most $2h-2$). Next, in each of the $h$ cosets of $H$, add one $(b,c)$ square with origin $z$ on $K$ ($\ell\ge 7$ candidates). At most two reserved $b$-edges have even endpoint in this coset (forbidding at most $4$ origins $z$ via $z$ or $z+c$), and at most two reserved even-sheet $c$-edges start in this coset (each forbidding only its own positive origin $z$, since the square's second $c$-edge starts at $z+b\notin K$); at most $6<\ell$ origins are excluded, leaving a valid edge-disjoint choice in every coset.
+
+In colour $b$, each $(b,c)$ switch cuts two like-oriented $+b$ edges inside its $H$-coset (preserving a single cycle), and the $r$ switches $(a,b)$ connect residues $2i,2i+1\bmod h$ along a spanning path. In colour $c$, each $(b,c)$ switch merges the two $J$-cosets inside its $H$-coset (since $b\notin K$), and the $r$ switches $(a,c)$ link residues $u_i,u_i+1\bmod h$ along a spanning path. In colour $a$, the $r$ aligned $(a,b)$ switches produce $r-1$ short interval cycles (each containing a unique even-sheet edge at $u_i$, $0\le i\le r-2$) plus one long interval cycle containing $u_{r-1}$ and all $v_i$. The first $r-1$ switches $(a,c)$ splice each short cycle into the long cycle, preserving the positive orientation on the remaining edges of the long even interval; the final switch cuts the two like-oriented positive edges at $u_{r-1},v_{r-1}$, preserving one Hamilton cycle.
+\end{proof}
+
+\begin{theorem}[Circulants with a jump of gcd three]\label{thm:gcd3}
+Every connected simple six-regular circulant $\Cay(\mathbb{Z}_n,S)$ having a jump $a$ with $d_a=\gcd(n,a)=3$ admits a Hamilton decomposition.
+\end{theorem}
+
+\begin{proof}
+By~\cite{WLK09,Dean06} and Theorem~\ref{thm:gcd2}, assume $n$ is even and $d_b,d_c\ge 3$. The criterion of~\cite{Westlund14} applies at $s\in\{b,c\}$ whenever $d_s\ge 4$ and $d_s$ divides neither $6$ nor twice the other index. If one of $d_b,d_c$ lies in $\{3,6\}$, connectedness forces the other to be coprime to $3$ (hence $\ge 4$); failure of~\cite{Westlund14} requires it to divide twice the first, forcing $(3,4,6)$. Otherwise $d_b,d_c\ge 4$ neither divide $6$, so mutual divisibility after doubling gives $(3,h,h)$ or $(3,h,2h)$ with $h\ge 4$ and $3\nmid h$.
+
+\emph{Patterns $(3,h,h)$ and $(3,h,2h)$.} Set $K=\langle a\rangle$, $q=n/3$, and $H=\langle b\rangle$ of index $h$ (ordering $d_b=h\le d_c$, so $c\in H$). If $|H|\le 16$, Theorem~\ref{thm:fibres} applies; assume $|H|>16$, whence $q=h|H|/3\ge 2h$. Both $b,c$ are nonzero modulo $K$; label the three $K$-sheets $0,1,2$ in direction $b$, and choose the sign of $c$ so that $c$ also advances one sheet. Since $\gcd(3,h)=1$, $ta$ has $H$-coset label $t\bmod h$.
+
+Define the $(h-1)$-element cut set $T\subset\mathbb{Z}_q$ by taking, for $0\le i\le h-2$, the position $i$ when $i$ is even and $h+i$ when $i$ is odd. The entries of $T$ represent every residue modulo $h$ except $h-1$, lie in $[0,2h-2]\subseteq[0,q-2]$, and have cyclic gaps at least $2$. Take an $(a,b)$ square at $ta$ (acting on sheets $0,1$) and an $(a,c)$ square at $b+(t+1)a$ (acting on sheets $1,2$) for every $t\in T$. By the gap condition, cuts on sheet $1$ are disjoint, and side-edge pairs within each family are disjoint. In colour $a$, the $(a,b)$ switches form $h-1$ interval cycles on sheets $0$ and $1$, each containing the unique sheet-$1$ edge at $t+1$ immediately following cut $t$, and the $h-1$ switches $(a,c)$ splice all of them into the sheet-$2$ cycle via distinct sheet-$2$ cuts.
+
+If $d_c=h$, then $b$- and $c$-components are the $H$-cosets; the $(a,b)$ switches link $t,t+1$ and the $(a,c)$ switches link $t+1,t+2$ ($t\in T$), each forming a spanning path on $\mathbb{Z}_h$. If $d_c=2h$, let $J=\langle c\rangle$ ($[H:J]=2$) and add one $(b,c)$ square per $H$-coset. In each coset, at most two reserved positive $b$-edges and two reserved positive $c$-edges forbid at most $8<|H|$ origins, leaving an edge-disjoint choice. Each $(b,c)$ switch preserves the single $b$-cycle in its $H$-coset and merges the two $J$-cosets in colour $c$; the $(a,b)$ and $(a,c)$ paths then merge the $h$ cosets in both colours.
+
+\emph{Pattern $(3,4,6)$.} Here $12\mid n$; $n=12$ makes $c$ an involution, and $n=24$ is verified in Section~\ref{sec:census}, so assume $n\ge 36$. Choose signs so that $a\equiv 1\pmod 4$ and $b\equiv 1\pmod 3$; automatically $a\equiv 3\pmod 6$, $b\equiv 0\pmod 4$, and $c\equiv 6\pmod{12}$. Place $(a,b)$ squares at $0$ and $1$ (distinct $a$-origins mod $4$, distinct $b$-origins mod $3$). Place two $(b,c)$ squares at origins $z_0\equiv 0\pmod 6$ and $z_1\equiv 1\pmod 6$: in each class there are $n/6\ge 6$ candidates and at most two earlier $b$-edges in the matching class mod $3$ forbid at most $4$ origins, while the two new squares use disjoint $b$-classes mod $3$ and opposite $c$-origin parities. Finally, place three $(a,c)$ squares, one originating in each residue class mod $3$: among $n/3\ge 12$ candidates per class, at most two reserved $a$-edges and two reserved $c$-edges forbid at most $8$ origins.
+
+In colour $a$, the three $(a,c)$ switches each preserve one cycle per class mod $3$, and the two $(a,b)$ switches join classes $0,1,2\bmod 3$. In colour $c$, each $(a,c)$ switch merges the two $c$-cosets in its class mod $3$ (as $a\equiv 3\pmod 6$), and the two $(b,c)$ switches join the three resulting cycles along $0,1,2\bmod 3$. In colour $b$, the component links modulo $4$ are $\{0,1\},\{1,2\}$ from $(a,b)$ and $\{0,2\},\{1,3\}$ from $(b,c)$. Removing $\{0,2\}$ leaves a spanning tree in which $0$ and $2$ have distance $2$ (even), so their surviving $+b$ edges are like-oriented and the final switch preserves one Hamilton cycle.
+\end{proof}
+
+\begin{theorem}[Every connected simple six-regular circulant]\label{thm:circulants}
+For every integer $n\ge 7$ and every inverse-closed generating set $S\subset\mathbb{Z}_n\setminus\{0\}$ of size six, $\Cay(\mathbb{Z}_n,S)$ decomposes into three edge-disjoint Hamilton cycles.
+\end{theorem}
+
+\begin{proof}
+By~\cite{WLK09,Dean06} and Theorems~\ref{thm:gcd2} and~\ref{thm:gcd3}, assume $n$ is even, $S=\{\pm a,\pm b,\pm c\}$, and $d_a,d_b,d_c\ge 4$. Suppose~\cite{Westlund14} fails at every direction; then for each $i\in\{a,b,c\}$ there exists $j\neq i$ with $d_i\mid 2d_j$. Direct an arc $i\to j$ for one such choice at each vertex. This loopless outdegree-$1$ digraph contains a directed cycle, along which the odd parts of the indices divide cyclically and hence are equal. A $3$-cycle would force this common odd part to be $1$ (by $\gcd(d_a,d_b,d_c)=1$), making all three indices even, contradicting connectedness. Hence there is a $2$-cycle whose indices satisfy mutual divisibility after doubling, so they are $(h,h)$ or $(h,2h)$. The third index $d\ge 4$ is coprime to $h$ and divides twice one of the two cycle indices, forcing $d\mid 2$ (impossible) in the first case and $d\mid 4$ (hence $d=4$ and $h\ge 5$ odd) in the second. Up to relabelling, the sole residual pattern is $(d_a,d_b,d_c)=(4,h,2h)$ with $h\ge 5$ odd.
+
+Write $K=\langle a\rangle$, $H=\langle b\rangle$, $J=\langle c\rangle\subset H$ ($[H:J]=2$), $L=|H|$, and $q=|K|=n/4=hL/4$. Note that $4\mid L$; moreover $|J|=L/2\ge 3$ (since $2c\neq 0$) and $L/2$ is even, so $L\ge 8$ automatically and $q\ge 2h$. Label the four $K$-sheets $0,1,2,3$ in direction $b$. Since $c$ generates $J$ and $2c\neq 0$, choose the sign of $c$ so that $c=-\delta b$ with $\gcd(\delta,L)=2$ and $0<\delta<L/2$; thus $\delta\equiv 2\pmod 4$, $\delta\le L/2-2$, and every $c$-step shifts by two sheets.
+
+Let $T=\{0,2,\dots,2h-4\}\subset\mathbb{Z}_q$. Its $h-1$ residues modulo $h$ omit exactly $t_*=2(h-1)\bmod h$, and its cyclic gaps in $\mathbb{Z}_q$ are at least $2$ (since $2h-4\le q-4$). For each $t\in T$, take an $(a,b)$ square at $ta$ (acting on sheets $0,1$) and an $(a,c)$ square at $b+(t+1)a$ (acting on sheets $1,3$). Exactly as in Theorem~\ref{thm:gcd3}, these $2h-2$ squares are edge-disjoint and merge sheets $0,1,3$ into a single $a$-cycle, leaving sheet $2$ untouched.
+
+To attach sheet $2$, add one more $(a,b)$ square at an origin $x$ on sheet $2$ inside the $H$-coset $t_*a+H$. There are $L/4\ge 2$ such origins. Its sheet-$3$ edge $x+b$ can hit at most one reserved sheet-$3$ $a$-cut (as the earlier $(a,c)$ cuts on sheet $3$ have distinct $H$-coset labels $t+1\bmod h$), and its $b$-edges start on sheet $2$ whereas all earlier $(a,b)$ switches used $b$-edges starting on sheet $0$. Thus at least $L/4-1\ge 1$ valid choice exists; pick one. This attaches sheet $2$ so that colour $a$ is now a single Hamilton cycle.
+
+In colour $b$, the $h$ switches of type $(a,b)$ connect all $h$ consecutive $H$-coset pairs $(t,t+1)$ around $\mathbb{Z}_h$, placing exactly two positive $b$-cut origins in every $H$-coset (both on sheet $0$, except one on sheet $2$ in each of the two distinct cosets $t_*a+H$ and $(t_*+1)a+H$ touched by the attaching square, as $h\ge 5$). Performing the first $h-1$ switches merges the $h$ cosets along a path of even length $h-1$, whose endpoints share the same surviving $+b$ orientation; the $h$-th switch therefore leaves a single Hamilton cycle in colour $b$, in which every unbroken interval between the two cuts inside each $H$-coset is still traversed consistently in one direction.
+
+Finally, in each $H$-coset, choose one $(b,c)$ square at origin $z$ to connect its two $J$-cosets while preserving the single $b$-cycle. In positive $b$-coordinates on this $H$-coset, the two existing $b$-cut origins partition the $L$-cycle into two gaps; select a longer gap of length $g\ge L/2$, running from cut $k$ to cut $k+g$. Requiring both positive $b$-edges of the square ($z$ and $z+c=z-\delta b$) to start strictly inside this gap yields the consecutive candidate list $k+\delta+1,\dots,k+g-1$ of length $g-\delta-1$. We additionally require $z$ to lie on sheet $2$ or $3$, ensuring that neither $z$ nor $z+b$ lies on sheet $1$ (the only sheet carrying reserved positive $c$-origins). Since both cuts lie on even sheets, $g$ is even, as are $\delta$ and $L/2$. If $\delta\le L/2-4$ or $g\ge L/2+2$, the list has length at least $3$, so it meets sheets $\{2,3\}$. In the sole boundary case $g=L/2$ and $\delta=L/2-2$, we have $g=\delta+2\equiv 0\pmod 4$, so the antipodal cuts lie on the \emph{same} even sheet; since at most one came from the sheet-$2$ attaching square, both lie on sheet $0$, and the unique candidate $k+g-1$ lies on sheet $3$.
+
+Thus a valid $(b,c)$ origin $z$ exists in every $H$-coset, disjoint from all earlier squares and from choices in other cosets. Applying these $h$ switches one coset at a time preserves a single Hamilton cycle in colour $b$ by reversing only the subpath strictly inside the current gap while leaving every unbroken interval in every other $H$-coset unchanged. In colour $c$, analysing the $h$ switches $(b,c)$ first merges the two $J$-cosets within each $H$-coset ($b\notin J$), and the $h-1$ switches $(a,c)$ then join $H$-cosets $(t+1,t+2)$ ($t\in T$) along a spanning path. No $(b,c)$ switch alters colour $a$, completing the proof.
+\end{proof}
+
+\begin{proposition}[Noncyclic doubled-triangle three-sheet presentation]\label{prop:noncyclic3}
+Let $S=\{\pm a,\pm b,\pm c\}$ generate a finite abelian group $A$. If $K=\langle a\rangle$ has index $3$ in $A$ and $b,c\notin K$, then $\Cay(A,S)$ has a Hamilton decomposition, even when $\langle b\rangle$ and $\langle c\rangle$ are distinct subgroups of equal order.
+\end{proposition}
+
+\begin{proof}
+Because $b,c\notin K$ and $[A:K]=3$, both $\langle a,b\rangle=A$ and $\langle a,c\rangle=A$. Set $U=\langle b\rangle$, $V=\langle c\rangle$, $q=|K|$, and order $h=[A:U]\le j=[A:V]$. Odd order, $h=1$, and $h=2$ follow from~\cite{WLK09,Dean06,Westlund12}, respectively (noting $\langle a,c\rangle=A$ when $h=2$). Moreover, $a$ generates both $A/U$ and $A/V$.
+
+If $h,j\ge 4$,~\cite{Westlund14} applies unless $2c\in U$ and $2b\in V$, in which case $I=U\cap V$ has index at most $2$ in both $U$ and $V$, yielding either $h=j$ or $j=2h$ with $V=I\subset U$. If $h=3<j$, failure of~\cite{Westlund14} at $c$ requires $2b\in V$; since $|U|=q>|V|$ and $\ord(2b)=q/\gcd(2,q)$ divides $|V|$, $q$ must be even and $V=\langle 2b\rangle\subset U$ with $j=2h$. Thus only nested subgroups ($V\subset U$, $[U:V]=2$) and equal indices ($h=j$) remain.
+
+In the nested case, the three-sheet construction of Theorem~\ref{thm:gcd3} uses only $[A:K]=3$, that $a$ generates $A/U$, and $[U:V]=2$ (with Theorem~\ref{thm:fibres} handling $|U|\le 16$), without requiring $A$ to be cyclic. In the equal-index case, $|U|=|V|$ is a multiple of $3$ (as both surject onto $A/K$). If $|U|=3$, then $\langle b,c\rangle$ is an elementary abelian $3$-group of order at most $9$ and Theorem~\ref{thm:fibres} applies. Otherwise $|U|\ge 6$, so $q=h|U|/3\ge 2h$. Choose signs so that $b,c$ advance the same $K$-sheet, and apply the $(a,b)$ squares at $ta$ and $(a,c)$ squares at $b+(t+1)a$ for $t\in T$ as in Theorem~\ref{thm:gcd3}. The colour-$a$ argument takes place entirely on the three $K$-sheets, colour $b$ links $ta+U$ along consecutive pairs $(t,t+1)$ in $A/U$, and writing $b+V=k_0 a+V$ in $A/V$, colour $c$ links $ta+V$ along consecutive pairs $(k_0+t+1,k_0+t+2)$ in $A/V$---still a spanning path even when $U\neq V$.
+\end{proof}
+
+Proposition~\ref{prop:noncyclic3} resolves the unrestricted doubled-triangle three-sheet case posed as Open Problem~1 in~\cite[Chapter~6]{Westlund10} without assuming even indices for $U$ and $V$.
+
+\begin{corollary}[Sylow subgroup restrictions]\label{cor:sylow}
+Every connected simple six-regular abelian Cayley graph with an involution-free connection set and a noncyclic odd-order part has a Hamilton decomposition. Consequently, every connected simple six-regular abelian Cayley graph whose Sylow $2$-subgroup is cyclic has a Hamilton decomposition.
+\end{corollary}
+
+\begin{proof}
+Let $B$ be the odd-order Hall subgroup of $A$, $\pi:A\to B$ the projection, and $B_s=\langle\pi(s)\rangle$ for $s\in\{a,b,c\}$. If $B$ is noncyclic, some $B_s$ contains neither of the other two (else choosing one containment per direction creates a $2$-cycle or $3$-cycle of inclusions, forcing one $B_s$ to contain both others and hence generate $B$). Since multiplication by $2$ is an automorphism of $B$ and $B_s$, neither other direction $u$ satisfies $2u\in\langle s\rangle$; their images in $A/\langle s\rangle$ have order at least $3$, so~\cite{WLK09},~\cite{Westlund14} (if $[A:\langle s\rangle]\ge 4$), or Proposition~\ref{prop:noncyclic3} (if $[A:\langle s\rangle]=3$) applies. Finally, if the Sylow $2$-subgroup of $A$ is cyclic, then $A$ has at most one involution, so $|S|=6$ forces $S$ to be involution-free; if $B$ is noncyclic the first assertion applies, and if $B$ is cyclic then $A$ is cyclic and Theorem~\ref{thm:circulants} applies.
+\end{proof}
+
+\begin{corollary}[Residual index-two or index-four quotient]\label{cor:resquot}
+Any connected simple involution-free six-regular abelian presentation not already covered by~\cite{WLK09,Westlund14}, Theorem~\ref{thm:circulants}, and Proposition~\ref{prop:noncyclic3} satisfies double-containment at every direction (for each $s\in\{a,b,c\}$ there exists $u\neq s$ with $2u\in\langle s\rangle$) and possesses a direction $s\in\{a,b,c\}$ such that
+\[
+  A/\langle s\rangle \cong C_2,\quad C_4,\quad\text{or}\quad C_2\times C_2,
+\]
+with the images of the other two directions having orders $(2,4)$ in the $C_4$ case and being distinct nonzero elements in the $C_2\times C_2$ case.
+\end{corollary}
+
+\begin{proof}
+If some $s$ had no other $u$ with $2u\in\langle s\rangle$, then~\cite{WLK09},~\cite{Westlund14}, or Proposition~\ref{prop:noncyclic3} would apply. Otherwise draw an arc $s\to u$ with $2u\in\langle s\rangle$ from each direction. This $3$-vertex outdegree-$1$ digraph contains a spanning directed path $s\to u\to v$ (from a $3$-cycle, or starting outside a $2$-cycle). Then $A/\langle s\rangle=\langle\bar u,\bar v\rangle$ with $2\bar u=0$ and $2\bar v\in\langle\bar u\rangle$. A trivial quotient makes $A$ cyclic (Theorem~\ref{thm:circulants}); $2\bar v=\bar u\neq 0$ gives $C_4$ with orders $(2,4)$; $2\bar v=0$ gives $C_2$ or $C_2\times C_2$ (with distinct nonzero images in $C_2\times C_2$ by generation).
+\end{proof}
+
+\section{Noncyclic involution-free closure and parity-breaking switches}\label{sec:noncyclic}
+
+Before proving the closure of the residual quotients $C_2$, $C_4$, and $C_2\times C_2$ of Corollary~\ref{cor:resquot}, we explain why ordinary edge-disjoint square switches on the natural direction factors cannot resolve the rank-$3$ family $A=\mathbb{Z}_2^2\times\mathbb{Z}_{2p}$ ($a=(0,0,1)$, $b=(1,0,3)$, $c=(0,1,5)$), motivating the recoloured-edge finish mechanism below.
+
+\begin{proposition}[Doubled-cube and upstairs switch-parity obstructions]\label{prop:obstructions}
+Let $A$ be a finite abelian group of even order with an involution-free generating set $S=\{\pm a,\pm b,\pm c\}$ such that $\dim_{\mathbb{F}_2}(A/2A)=3$.
+\begin{enumerate}
+\item The quotient multigraph on $A/2A\cong\mathbb{F}_2^3$ obtained by doubling every edge of the $3$-cube $Q_3$ admits no decomposition into three Hamilton cycles.
+\item Upstairs in $\Cay(A,S)$, no family of pairwise edge-disjoint ordinary square switches exchanging original direction colours can transform the three natural direction $2$-factors into three Hamilton cycles.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), any Hamilton cycle on the $8$ vertices of the doubled $Q_3$ uses each underlying cube edge at most once, so its complement in the simple cubic graph $Q_3$ is a perfect matching. Three edge-disjoint Hamilton cycles would yield three matchings $M_1,M_2,M_3$ partitioning $E(Q_3)$ such that each $M_i\cup M_j$ ($i\neq j$) is a Hamilton cycle. Viewing each matching as a bijection between the two $4$-vertex bipartition parts of $Q_3$, each $M_i^{-1}M_j\in S_4$ would be a $4$-cycle of sign $-1$, whereas $\operatorname{sgn}(M_1^{-1}M_2)\operatorname{sgn}(M_2^{-1}M_3)\operatorname{sgn}(M_3^{-1}M_1)=+1\neq(-1)^3$.
+
+For~(2), since $a,b,c$ project to a basis of $A/2A$, for each $s\in\{a,b,c\}$ there is a homomorphism $\chi_s:A\to\mathbb{F}_2$ sending $s\mapsto 0$ and the other two directions to $1$. Orient each initial $s$-cycle positively on cosets with $\chi_s=0$ and negatively where $\chi_s=1$. Because $A/\langle s\rangle$ surjects onto $(A/2A)/\langle\bar s\rangle\cong\mathbb{F}_2^2$, the index $[A:\langle s\rangle]$ is divisible by $4$, so the initial successor permutation of colour $s$ has sign $(-1)^{|A|-[A:\langle s\rangle]}=+1$. On any $(s,t)$ square, $\chi_s(t)=1$ forces the two original directed $s$-arcs $x\to y$ and $v\to w$ to have opposite orientation; switching replaces them with $x\to w$ and $v\to y$, multiplying the sign of the $s$-permutation by $-1$, and symmetrically flips the sign of the $t$-permutation. For edge-disjoint squares, all required original arcs remain intact and each vertex retains indegree and outdegree $1$, preserving the sign product $+1$, whereas three Hamilton cycles on an even-order group have sign product $(-1)^3=-1$.
+\end{proof}
+
+To evade Proposition~\ref{prop:obstructions}(2), we first alter the horizontal $2$-factors inside individual layers using \emph{different} horizontal square origins in layer $0$ versus layers $i\ge 1$, and then apply a final vertical switch across interface $0$ on a shared horizontal edge that was \emph{already recoloured} by those squares.
+
+\subsection{Layer-strip switching, boundary pairing, and finish coherence}\label{sec:strip}
+
+Whenever a construction below invokes layer coordinates on a distinguished direction $a$ and horizontal subgroup $H=\langle b,c\rangle$ (applied \emph{after} any relabelling of the distinguished direction), we will verify that $d=[A:H]\ge 2$, $t=da\in H$, and $|H|>16$ (whenever $|H|\le 16$, Theorem~\ref{thm:fibres} applies directly with quartic fibre $\Cay(H,\{\pm b,\pm c\})$, layer count $d$, and twist $t$; note that $d=2$ forces $t=2a\neq 0$ because $a$ is not an involution). Parameterize $A$ by
+\[
+  (h,i)=h+ia,\qquad h\in H,\quad 0\le i<d.
+\]
+Vertical edges ($V$) join $(h,i)$ to $(h,i+1)$ for $0\le i\le d-2$, and wrap $(h,d-1)$ to $(h+t,0)$. Initially all vertical edges have colour $V$, horizontal $b$-edges have colour $F$, and horizontal $c$-edges have colour $G$. The initial $V$-cycles are the cosets of $U=\langle t\rangle$ in $H$. A \emph{layer square at $h$} exchanges $F$ and $G$ on $\{h,h+b,h+b+c,h+c\}$, removing from $F$ the $b$-edges with positive tails $h,h+c$ and from $G$ the $c$-edges with positive tails $h,h+b$. A \emph{strip switch} on a label edge $uv$ at interface $i$ ($0\le i\le d-2$) gives its two horizontal copies in layers $i,i+1$ (which must share the same colour $F$ or $G$) to $V$ and gives the two interface-$i$ verticals at $u,v$ (which must still be in $V$) to that horizontal colour.
+
+Given one or several vertex-disjoint positive even-length paths $v_0,\dots,v_{2l}$ in $H$, the \emph{alternating strip rule} performs strip switches at each interface $0\le i\le d-2$ on the matching
+\[
+  \{v_0v_1,v_2v_3,\dots,v_{2l-2}v_{2l-1}\}\quad (i\text{ even}),\qquad
+  \{v_1v_2,v_3v_4,\dots,v_{2l-1}v_{2l}\}\quad (i\text{ odd}).
+\]
+At each interface the selected edges form a matching, and consecutive interfaces never reuse a horizontal edge, so all strip switches are edge-disjoint and preserve degree $2$ in every colour. When $F$ and $G$ are Hamiltonian inside every individual layer and each interface performs one $F$-switch and one $G$-switch, processing interfaces in increasing order makes both $F$ and $G$ Hamiltonian globally.
+
+\begin{lemma}[Boundary pairing and finish coherence]\label{lem:strip}
+In the layer-strip setup above:
+\begin{enumerate}
+\item \emph{Parity invariance of $V$-connectivity.} Removing the wrap edges after the alternating strip rule, each path strip pairs bottom boundary stubs according to its even selection, pairs top boundary stubs according to its last selection (at $i=d-2$), and connects the sole unused bottom vertex to the sole unused top vertex via an interior-covering path with no internal cycle; labels outside the paths go straight through. Consequently, restoring the wrap $t$, the component structure of $V$ depends on $d$ only through its parity ($d=2$ for even $d$, $d=3$ for odd $d\ge 3$, keeping the actual twist $t$).
+\item \emph{Even-$d$ return permutation.} When $d$ is even, the top and bottom selections coincide, so every bottom-free label (whether off the strip paths or the unused endpoint of a path) connects through to its own top label. Performing one additional finish switch across interface $0$ on two bottom-free labels adds a third bottom cap and an effective third top cap between those same labels. If $H$ has two $U$-sheets $X=U$ and $Y=b+U$, and all three caps each connect one mark in $X$ to one mark in $Y$, let $N_X,N_Y$ be the cyclic successor permutations of the three cap names in $+t$ order on $X$ and $Y$. Restoring the wrap, the induced return permutation on the three marked bottom $X$-labels is $N_X N_Y^{-1}$; in particular, opposite cyclic orders on $X$ and $Y$ make $N_X N_Y^{-1}=N_X^2$ a $3$-cycle and hence make $V$ Hamiltonian.
+\item \emph{Coherence of a finish switch.} Suppose $F$ is Hamiltonian inside every layer, layers $0$ and $1$ are joined in $F$ at interface $0$ along a single edge $e_{\mathrm{join}}$, and another $F$-edge $e_{\mathrm{fin}}$ survives in both layers $0$ and $1$ with free interface-$0$ verticals. Orient the layer-$0$ and layer-$1$ $F$-cycles so that the two copies of $e_{\mathrm{join}}$ agree relative to their labels. If the two copies of $e_{\mathrm{fin}}$ have \emph{opposite} orientations in layers $0$ and $1$, then joining layers $0$ and $1$ reverses one layer's traversal relative to the other and makes both copies of $e_{\mathrm{fin}}$ coherently oriented in the merged cycle (preserved by all subsequent single-edge layer joins). Switching $e_{\mathrm{fin}}$ across interface $0$ then preserves Hamiltonicity of $F$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), in every interior layer $1\le i\le d-2$, the entire label path lies in $V$ with one vertical stub below at one endpoint and one above at the other because the even and odd selections alternate; thus no closed internal cycle can form, and tracing from the unique unused bottom vertex traverses all interior layers to the unique unused top vertex. For~(2), the two interface-$0$ verticals of the finish switch are the initial segments of the two through-paths, so switching pairs the bottom stubs directly and pairs the top stubs via the remaining portions of those through-paths; starting at a bottom marked $X$-label, crossing its bottom cap to $Y$, travelling backward in $-t$ order to the preceding top mark in $Y$, crossing its top cap to $X$, and wrapping forward in $+t$ order to the next bottom mark yields $N_X N_Y^{-1}$. Since each sheet is one $+t$-orbit and there are no internal cycles, this counts all components of $V$. Statement~(3) follows immediately from the two square-switch orientation facts in Section~\ref{sec:circulants}.
+\end{proof}
+
+\subsection{Complete resolution of the residual noncyclic slice}\label{sec:rescases}
+
+\begin{theorem}[Involution-free noncyclic closure]\label{thm:zeroinv}
+Every connected simple six-regular abelian Cayley graph $\Cay(A,S)$ with an involution-free connection set $S=\{\pm a,\pm b,\pm c\}$ has a Hamilton decomposition.
+\end{theorem}
+
+\begin{proof}
+Suppose $\Cay(A,S)$ is not already covered by~\cite{WLK09,Dean06,Westlund12,Westlund14}, Theorem~\ref{thm:fibres}, Theorem~\ref{thm:pairwise}, Theorem~\ref{thm:circulants}, Proposition~\ref{prop:noncyclic3}, and Corollary~\ref{cor:sylow}. Then $A$ is noncyclic of even order with cyclic odd-order part, every pair of directions generates a subgroup of order $>16$, double-containment holds at every direction, and by Corollary~\ref{cor:resquot} we may label the directions so that $K=\langle a\rangle$ (of order $q$) satisfies $A/K\in\{C_2,C_4,C_2\times C_2\}$. We resolve all three quotient structures exhaustively.
+
+\medskip
+\noindent\textbf{Case 1 (inside branch): $A/K\cong C_2$ with one other direction inside $K$.}
+An abelian group presented by $qa=0$, $2b=\mu a$ is cyclic if $\gcd(q,2,\mu)=1$; since $A$ is noncyclic, $q$ and $\mu$ are even, $b-(\mu/2)a$ is an involution outside $K$, and $A=K\oplus C_2$. Name the inside direction $c=\lambda a\in K$ and the outside direction $b\notin K$, and write $2b=\mu a$, $D=\gcd(q,\lambda)$, and $B=\gcd(q,\mu)$ (even). Since $\langle b\rangle\cap K=\langle 2b\rangle$, double-containment at $c$ gives $D\mid 2$ or $D\mid\mu$ (hence $D\mid B$ as $B$ is even), and at $b$ gives $B\mid 2$ or $B\mid 2\lambda$ (hence $B\mid 2D$). Thus for $H=\langle b,c\rangle$ we have
+\[
+  H\cap K=\langle c,2b\rangle=\langle c\rangle=U,\qquad d=[A:H]=D\ge 2,\qquad [H:\langle b\rangle]=B/D\in\{1,2\},
+\]
+where $d=1$ would put $H=A$ inside~\cite{Westlund12}. Writing $r=|U|$ gives $|H|=2r>16$, so $r\ge 9$ (all $r\le 8$, for unbounded $d$, are covered by Theorem~\ref{thm:fibres}).
+
+Because $c$ generates $U$ and $r\ge 9$, choose the sign of $c$ so that $c=\ell t$ with $0<\ell<r/2$ (with $t=da$). In every layer $0\le i<d$, switch the layer square at $0$: this merges the two $c$-cycles, and either merges the two $b$-cycles (if $B=2D$) or preserves the single $b$-cycle (if $B=D$), making both $F$ and $G$ Hamiltonian in every layer. Pick $v\in U$ such that $\{v-c,v,v+c\}\cap\{0,2b\}=\varnothing$ (at most $6$ forbidden choices among $r\ge 9$). Apply the alternating strip rule to the two disjoint length-$2$ paths
+\[
+  (2b,b,b+c)\quad\text{in }F,\qquad (v-c,v,v+c)\quad\text{in }G.
+\]
+The edge $\{b,2b\}$ has positive $b$-tail $b\notin U$, avoiding the removed tails $0,c\in U$, while $\{b,b+c\}$ was inserted into $F$; the $G$-path lies in $U\setminus\{0\}$ and avoids the removed $c$-edge $\{0,c\}$. This holds even when $2b=\pm c$ (since $b\notin U$ and $0\notin\{v-c,v,v+c\}$). Thus $F$ and $G$ become Hamiltonian. By Lemma~\ref{lem:strip}(1), it suffices to check $V$-connectivity at $d=2$ and $d=3$:
+\begin{itemize}
+\item At $d=2$, switching $\{2b,b\}$ merges the two vertical sheets $U$ and $b+U$ (running forward on $U$ and backward on $b+U$); switching $\{v-c,v\}$ then cuts two coherent forward verticals in $U$, keeping $V$ Hamiltonian.
+\item At $d=3$, perform the two $F$-switches first: $\{2b,b\}$ at interface $0$ merges the sheets, and $\{b,b+c\}$ at interface $1$ cuts two coherent backward verticals in $b+U$, keeping $V$ Hamiltonian while leaving the surviving $U$-sheet intact as one forward path (missing only its interface-$0$ vertical at $2b$). Switching $\{v-c,v\}$ at interface $0$ cuts two forward edges; on the resulting subpath from $(v,1)$ to $(v-c,0)$, the $+t$-order encounters $v+c=v+\ell t$ strictly before $v-c=v+(r-\ell)t$ (unaffected by the detour at $2b$), so both interface-$1$ verticals at $v$ and $v+c$ lie on the same subpath with coherent orientations, and switching $\{v,v+c\}$ at interface $1$ keeps $V$ Hamiltonian.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Case 2: $A/K\cong C_4$ with $\ord(\bar b)=4$ and $\bar c=2\bar b$.}
+Write $4b=\beta a$, $c=2b+\gamma a$, $\delta=\beta+2\gamma$, $B=\gcd(q,\beta)$, and $D=\gcd(q,\delta)$. The relation matrix for $qa=0$, $4b=\beta a$ has first invariant factor $\gcd(q,4,\beta)$; since $A=\langle a,b\rangle$ is noncyclic, $q$ and $\beta$ are even, hence $B$ and $D$ are even. We have $\langle b\rangle\cap K=\langle 4b\rangle$ and $\langle c\rangle\cap K=\langle 2c\rangle=\langle\delta a\rangle$. If $D>2$, double-containment at $c$ forces $2b\in\langle c\rangle$, so $-\gamma a=2b-c\in\langle c\rangle\cap K$, giving $D\mid\gamma$ and $D\mid\beta$ (hence $D\mid B$). If $B>2$, double-containment at $b$ forces $2c\in\langle b\rangle$, giving $B\mid D$. Together these imply $B=D$, and $B>2\implies B\mid\gamma$.
+
+\emph{Nested branch ($B\mid\gamma$, i.e., $c\in\langle b\rangle$).} Here $H=\langle b,c\rangle=\langle b\rangle$, $d=[A:H]=B\ge 2$ is even, $U=\langle t\rangle=\langle 4b\rangle=\langle 2c\rangle$, $\langle c\rangle=\langle 2b\rangle$, and $|H|=4r>16$, so $r=|U|=q/B\ge 5$ (all $r\le 4$, for unbounded $d$, are covered by Theorem~\ref{thm:fibres}). Use the three disjoint length-$2$ strip paths
+\[
+  (0,b,2b)\quad\text{in }F,\qquad (v_j-c,v_j,v_j+c)\quad\text{in }G\ \ (j=0,1),
+\]
+choosing $v_j\in jb+U$ so its triple avoids $\{0,b,2b\}$ (in $H/U\cong C_4$, $v_j$ lies in sheet $j$ and $v_j\pm c$ lie in sheet $j+2$, each containing at most one forbidden label, so at most $3$ choices per coset are excluded among $r\ge 5$). In the \emph{last layer $d-1$ only}, switch a layer square at $h\in H$ avoiding the first edge of each of the three paths (at most $6$ forbidden origins among $4r\ge 20$). This preserves the single $b$-cycle and merges the two $c$-cycles in layer $d-1$. Because $d-2$ is even, the last interface selects the first edges of all three paths. Applying the alternating strip rule and processing joins downward from layer $d-1$ to layer $0$, each interface attaches the single $b$-cycle and both distinct $c$-cycles of the next layer to their connected suffixes. For $V$, the even-$d$ pairing of Lemma~\ref{lem:strip}(1) links the four $U$-sheets along the tree $0\text{--}1$, $2\text{--}0$, $3\text{--}1$, making $V$ Hamiltonian.
+
+\emph{Non-nested branch ($B\nmid\gamma$).} Necessarily $B=D=2$ and $\gamma$ is odd. Here the original $\langle b,c\rangle=A$, so we relabel the distinguished direction to $a'=b$ (whose subgroup has index $B=2$ in $A$), with $b'=a$ and $c'=c$ both lying outside $\langle a'\rangle$. The cyclic indices of $\langle b'\rangle=\langle a\rangle$ and $\langle c'\rangle=\langle c\rangle$ in $A$ are $B'=4$ and $C'=2D=4$, while the new horizontal subgroup $H'=\langle a,c\rangle$ has index $d'=2$ (as its image modulo old $K$ has order $2$ and it contains $K$), with $r'=q$ even and $|H'|=2r'$. If $r'\le 8$, Theorem~\ref{thm:fibres} applies; otherwise $r'\ge 10$ is even and this satisfies every hypothesis of Subcase~1b (even $d'=2$) below.
+
+\medskip
+\noindent\textbf{Case 3: $A/K\cong C_2\times C_2$ (including $\dim_{\mathbb{F}_2}(A/2A)=3$).}
+Write $2b=\beta a$, $2c=\gamma a$, $B=\gcd(q,\beta)$, and $D=\gcd(q,\gamma)$. If $B=1$, then $\langle b\rangle$ contains $K$ and has index $2$ in $A$, with $a\in\langle b\rangle$, $c\notin\langle b\rangle$, and $[A:\langle a,c\rangle]=2$ (by independence of $\bar b,\bar c$ modulo $K$); relabelling $a'=b$ places this directly in Case~1 (inside branch) above (or Theorem~\ref{thm:fibres} if $|\langle a,c\rangle|\le 16$). Symmetrically if $D=1$.
+
+Assume $B,D\ge 2$. Double-containment at $b$ and $c$ gives $(B\mid 2\text{ or }B\mid D)$ and $(D\mid 2\text{ or }D\mid B)$, forcing $B=D$. Set $d=B=D\ge 2$. Since a combination of $b,c$ lies in $K$ only when both coefficients are even, $H=\langle b,c\rangle$ satisfies
+\[
+  H\cap K=U=\langle 2b\rangle=\langle 2c\rangle=\langle da\rangle,\qquad [A:H]=d,\qquad H/U\cong C_2\times C_2,
+\]
+with $|H|=4r>16$, so $r=|U|=q/d\ge 5$ (all $r\le 4$, for unbounded $d$, are covered by Theorem~\ref{thm:fibres}). Denote the four cosets of $U$ in $H$ by $X=U$, $Y=b+U$, $Z=c+U$, $W=b+c+U$. Since $2b$ and $2c$ generate $U$ and $r\ge 5$, choose the signs of $b$ and $c$ so that $2b=L_b t$ and $2c=L_c t$ with $0<L_b,L_c<r/2$ (both are units modulo $r$, so neither can equal $0$ or $r/2$, and $L_b+L_c<r$, allowing $L_b=L_c$).
+
+In layer $0$, switch the layer square at $0$; in every layer $1\le i<d$, switch the layer square at $b$. Each square merges the two $b$-cycles and the two $c$-cycles in its layer. Orient the original $b$-cycles by $+b$ on $\langle b\rangle$ and by $-b$ on $c+\langle b\rangle$: for either origin $h\in\{0,b\}$, the removed arcs are $h\to h+b$ and $h+b+c\to h+c$, reconnected as $h\to h+c$ and $h+b+c\to h+b$, preserving all surviving $b$-arc orientations while orienting the shared recoloured $F$-edge $\{b,b+c\}$ as $b+c\to b$ in layer $0$ and $b\to b+c$ in layer $1$.
+
+Choose $x\in U\setminus\{0,-2b,-2c,-2b-2c\}$ ($r\ge 5$) and apply the alternating strip rule to the single length-$4$ path
+\[
+  x,\quad y=x+b,\quad z=x+2b,\quad v=z+c,\quad w=z+2c,
+\]
+whose first two edges lie in $F$ and last two in $G$. The vertices $x,z,w\in X$ have distinct $t$-offsets $0,L_b,L_b+L_c<r$, $y\in Y\setminus\{b\}$, $v\in Z$, and $z,w\notin\{0,2b\}$, so all required horizontal edges survive and $\{b,b+c\}$ is untouched. Both $F$ and $G$ become Hamiltonian; moreover, because the $F$-joining edge $\{x,y\}$ had identical orientations in layers $0$ and $1$, Lemma~\ref{lem:strip}(3) guarantees that the shared recoloured $F$-edge $\{b,b+c\}$ is coherently oriented across interface $0$.
+
+Before the finish switch, $V$ consists of exactly two cycles: the untouched sheet $W$, and a single cycle on $X\cup Y\cup Z$. By Lemma~\ref{lem:strip}(1):
+\begin{itemize}
+\item For even $d$, the $d=2$ pairing joins $X\text{--}Y$ and $X\text{--}Z$, leaving $W$ and one cycle on $X\cup Y\cup Z$.
+\item For odd $d$, trace $d=3$: performing the two $F$-switches first joins $X$ and $Y$ via $\{x,y\}$ at interface $0$ and then cuts $\{y,z\}$ at interface $1$. The strip on $(x,y,z)$ has a through-path from bottom $z$ to top $x$, creating a cycle $I$ that follows this through-path, wraps to bottom $x+t$, and steps by $+t$ back to bottom $z=x+L_b t$. Thus $I$ contains the interface-$0$ vertical at $z$, misses the interface-$1$ vertical at $w$ (since $L_b<L_b+L_c<r$), and misses all $Y$-wraps. Because the second switch cuts a single cycle on $X\cup Y$, it leaves at most two cycles, so the remaining vertices of $X\cup Y$ form a single cycle $J$ containing the interface-$1$ vertical at $w$. Switching $\{z,v\}$ at interface $0$ then joins $Z$ to $I$, and switching $\{v,w\}$ at interface $1$ joins this enlarged cycle to $J$ (since the interface-$1$ vertical at $v$ survived from $Z$), leaving $W$ and one cycle on $X\cup Y\cup Z$.
+\end{itemize}
+Finally, apply the \emph{parity-changing finish switch} across interface $0$ on the shared recoloured $F$-edge $\{b,b+c\}$. It preserves Hamiltonicity of $F$ by Lemma~\ref{lem:strip}(3), leaves $G$ untouched, and merges $W$ with $X\cup Y\cup Z$ in $V$ (since $b\in Y$ and $b+c\in W$), completing Case~3.
+
+\medskip
+\noindent\textbf{Case 1 (both-outside branch): $A/K\cong C_2$ with both $b,c\notin K$.}
+As in Case~1 (inside branch), $q$ is even and $A=K\oplus C_2$. Write $2b=\beta a$, $2c=\gamma a$, $c-b=\delta a$ ($\beta,\gamma$ even), and set $B=[A:\langle b\rangle]=\gcd(q,\beta)$ and $C=[A:\langle c\rangle]=\gcd(q,\gamma)$ (both even). If $B=2$, then $\langle b\rangle$ has index $2$ in $A$ while $\langle a,c\rangle=A$ (since $a$ generates $K$ and $c\notin K$), so~\cite{Westlund12} applies with distinguished direction $b$; symmetrically if $C=2$.
+
+Assume therefore that $B,C\ge 4$ are even. Then $2a$ lies in neither $\langle b\rangle$ nor $\langle c\rangle$, so double-containment forces $\langle 2b\rangle=\langle 2c\rangle$, hence $B=C\ge 4$ and $B\mid 2\delta$. Since $ib+jc=(i+j)b+j(c-b)\in K$ precisely when $i+j$ is even, we have $H\cap K=\langle 2b,c-b\rangle=\langle da\rangle=U$ where $d=[A:H]=\gcd(B,\delta)\in\{B,B/2\}$. Write $t=da$, $r=|U|=q/d$, $|H|=2r>16$, and label the two $U$-sheets $X=U$ and $Y=b+U$. Two subcases exhaust the branch:
+
+\smallskip
+\emph{Subcase~1a: $d=B=C\ge 4$ is even, and $H=\langle b\rangle=\langle c\rangle\cong C_{2r}$ ($r\ge 9$).}
+Note that $r\le 8$ is covered for all $d$ by Theorem~\ref{thm:fibres}. Choose the sign of $c$ so that $\Delta=c-b\notin\{0,t,-t\}$ (possible since neither $c-b$ nor $c+b$ vanishes, and having both in $\{t,-t\}$ would force $2b=0$ or $2c=0$). Pick $g$ strictly in the shorter $+t$-arc of $U$ between $0$ and $\Delta$ ($\ge 1$ interior point), and pick $p$ strictly in the longer $+t$-arc excluding $\{-2b,-b-c\}$ ($\ge\lceil r/2\rceil-1\ge 4$ interior points). Set the two disjoint length-$2$ strip paths
+\[
+  (p,p+b,p+2b)\quad\text{in }F,\qquad (c,0,-c)\quad\text{in }G.
+\]
+In \emph{layer $0$ only}, switch a layer square at $h\in H\setminus\{0,-b\}$ whose $b$-tails $h,h+c$ strictly separate $p$ and $g$ in cyclic $+b$-order on $H\cong C_{2r}$. To prove existence of $h$, work in $+b$-coordinates modulo $2r$: normalize the shorter arc between the even positions $p,g$ to $(0,L)$ ($L$ even, $2\le L\le r$), and let $M$ be the smaller unsigned step of $c$ ($M$ odd, $3\le M\le r-1$, since $\gcd(M,2r)=1$ and $c\neq\pm b$). For step $+M$ (step $-M$ merely translates the good-origin set): if $L<M$, pick $0<k<L$; then both $k+M$ and $k-M\bmod 2r$ lie strictly in $(L,2r)$, giving two good origins $k,k-M$ whose difference $M\not\equiv\pm 1\pmod{2r}$ is non-consecutive (including $L=2,M=3$); if $M<L$, then $L-M<k<L$ and $k-M$ ($0<k<M$) form two disjoint sets of $M-1\ge 2$ good origins each ($\ge 4$ total, including $L=r,M=r-1$). In either case the two consecutive forbidden origins $\{0,-b\}$ cannot exhaust the good origins.
+
+This layer-$0$ square preserves Hamiltonicity of $F$ and $G$ in layer $0$, leaves $\{0,c\}$ intact in $G$ ($h\notin\{0,-b\}$), and puts the surviving $b$-edges $\{p,p+b\}$ and $\{g,g+b\}$ on opposite surviving arcs of the layer-$0$ $F$-cycle (one traversed forward, one backward relative to layer $1$). Apply the alternating strip rule and finish across interface $0$ on $\{g,g+b\}$ (disjoint from the bottom selection $p,p+b,0,c$ since $g\notin\{0,p,\Delta\}$). By Lemma~\ref{lem:strip}(3), $F$ stays Hamiltonian. Identifying $Y$ with $X$ via $-b$, the three cross-sheet caps have marks $p,g,0$ on $X$ and $p,g,\Delta$ on $Y$; since $p,g$ separate $0,\Delta$, their cyclic orders are opposite, and Lemma~\ref{lem:strip}(2) makes $V$ Hamiltonian.
+
+\smallskip
+\emph{Subcase~1b: $d=B/2=C/2\ge 2$, $[H:\langle b\rangle]=[H:\langle c\rangle]=2$, and $r=|U|$ is even with $r\ge 10$.}
+Because $B=2d\mid q$, $r=q/d$ is automatically even (no $r=9$ case exists; all even $r\le 8$ are covered by Theorem~\ref{thm:fibres}). In every layer we switch one layer square using origin $h_0$ in layer $0$ and $h_1$ in all layers $i\ge 1$, where $\{h_0,h_1\}=\{g-b,g\}$ for a label $g\in H$ chosen below. Both $F$ and $G$ become Hamiltonian in every layer, and orienting the original $b$-cycles by $+b$ on $\langle b\rangle$ and $-b$ on its coset gives the shared recoloured $F$-edge $\{g,g+c\}$ opposite orientations in layers $0$ and $1$ (for either assignment of $\{g-b,g\}$ to layers $0$ and $1$) while keeping every surviving $b$-edge identically oriented.
+
+\emph{Subcase~1b, even $d\ge 2$.} Choose the sign of $c$ so that $\eta=b-c\notin\{0,t,-t\}$. Pick $g$ strictly in the shorter $+t$-arc of $U$ between $0$ and $\eta$, and pick $p$ strictly in the longer $+t$-arc avoiding $\{2b,b+c,g+b+c\}$ ($\ge\lceil r/2\rceil-1\ge 4$ interior points). Set $h_0=g-b$ and $h_1=g$, and apply the alternating strip rule to the disjoint paths $(0,b,2b)$ in $F$ and $(p+c,p,p-c)$ in $G$: in layer $0$ the removed $b$-tails $g-b\in Y$ and $g-\eta\neq 0$ avoid $0$, and the removed $c$-tails $g-b\in Y$ and $g\neq p$ avoid $p$; in layers $i\ge 1$ the removed $b$-tails $g\neq 0$ and $g+c\neq b$ avoid $0,b$, and the removed $c$-tails $g\neq p$ and $g+b\neq p-c$ avoid $p,p-c$. The finish labels $g,g+c$ avoid the bottom selection $0,b,p,p+c$ since $g\notin\{0,\eta,p\}$. Finish across interface $0$ on the shared recoloured $F$-edge $\{g,g+c\}$: $F$ remains Hamiltonian by Lemma~\ref{lem:strip}(3), and identifying $Y$ with $X$ via $-c$ gives marks $p,g,0$ on $X$ and $p,g,\eta$ on $Y$ (opposite cyclic orders), making $V$ Hamiltonian by Lemma~\ref{lem:strip}(2) (including $d=2$).
+
+\emph{Subcase~1b, odd $d\ge 3$.} Write $X_i=it$ and $Y_i=b+it$ ($i\in\mathbb{Z}_r$). Because $2b$ and $2c$ generate $2U$ and $r\ge 10$ is even, their $t$-coefficients have $\gcd$ equal to $2$ with $r$ (hence cannot be $0$ or $r/2$), so we may choose the signs of $b$ and $c$ independently so that
+\[
+  2b=st,\qquad 2c=ut,\qquad 2\le s,u<r/2\ \ (s,u\text{ even}).
+\]
+Set $L=s+u<r$ and write $b+c=Pt$ ($0\le P<r$); since $2P\equiv L\pmod r$, either $P=L/2$ or $P=(r+L)/2$. Apply the alternating strip rule to the single simple length-$4$ path
+\[
+  X_0,\quad Y_0,\quad X_s,\quad Y_P,\quad X_L
+\]
+with edge colours $(F,F,G,G)$. By Lemma~\ref{lem:strip}(1), trace the odd-$d$ boundary pairing: the bottom caps are $X_0Y_0,X_sY_P$, the top caps are $Y_0X_s,Y_PX_L$, and the through-path connects bottom $X_L$ to top $X_0$. Restoring the wrap, the induced routes from bottom $X$-labels to top $X$-labels are: $X_0\to Y_0\to\text{(backward along }Y_j\text{ for }P<j<r\text{)}\to Y_P\to X_L$; $X_s\to Y_P\to\text{(backward along }Y_j\text{ for }0<j<P\text{)}\to Y_0\to X_s$; $X_L\to X_0$; and $X_k\to X_k$ otherwise. Adding the wrap $X_i\mapsto X_{i+1}$ produces exactly two $V$-cycles: $I$ (on bottom $X$-indices $1,\dots,L$) and $J$ (on $L+1,\dots,r-1,0$). In particular, for off-path labels, an interface-$0$ vertical belongs to $I$ precisely at $X_k$ ($0<k<L$) and $Y_j$ ($0<j<P$), and to $J$ elsewhere.
+
+Now select the layer-square origins $(h_0,h_1)$ and the shared recoloured finish edge $\{g,g+c\}$ across interface $0$ according to three mutually exclusive cases:
+\begin{enumerate}
+\item \emph{$P=L/2$:} set $k=1$, $j=r+1-P$, $g=Y_j$, $g+c=X_1$, $h_0=X_j$, $h_1=Y_j$. Since $2\le P<r/2$ and $s\ge 2$, we have $0<k<s<L$ ($X_1\in I$) and $P<j<r$ with $j>r/2>s$ ($Y_j\in J$).
+\item \emph{$P=(r+L)/2<r-1$:} set $k=P+1$, $j=1$, $g=Y_1$, $g+c=X_{P+1}$, $h_0=X_1$, $h_1=Y_1$. Here $L<P<k<r$ ($X_k\in J$) and $0<j=1<s<P$ ($Y_1\in I$).
+\item \emph{$P=r-1$ (so $L=r-2$):} reverse the origin order and set $g=X_P$, $g+c=Y_u$ (using $c-b=(P-s)t$ and $2P-s\equiv L-s=u\pmod r$), $h_0=X_P$, $h_1=Y_{P-s}$. Here $L<P<r$ ($X_P\in J$) and $0<u<P$ ($Y_u\in I$).
+\end{enumerate}
+In cases~(1)--(2), $j\notin\{0,P,s\}$ and $k\notin\{0,s,L\}$: layer $0$ (origin $X_j$) removes only $X_j$ in $X$ for both $b$ and $c$ (sparing $X_0,X_s$), while higher layers (origin $Y_j$) remove $b$-tails $Y_j,X_k$ (sparing $Y_0,X_0$) and $c$-tails $Y_j,X_{s+j}$ (sparing $Y_P,X_s$). In case~(3), layer $0$ (origin $X_P$) removes $b$-tails $X_P,Y_u$ and $c$-tails $X_P,Y_P$ (sparing the needed layer-$0$ tails $X_0$ and $X_s$), while higher layers (origin $Y_{P-s}$) remove $b$-tails $Y_{P-s},X_u$ (sparing $Y_0,X_0$) and $c$-tails $Y_{P-s},X_P$ (sparing $Y_P,X_s$, since $0<s<P$, $0<P-s<r$, $u>0$). Thus in all three cases every strip edge survives, both finish labels lie off the strip path in opposite $V$-cycles ($I$ and $J$), and the finish switch across interface $0$ on $\{g,g+c\}$ preserves Hamiltonicity of $F$ by Lemma~\ref{lem:strip}(3) and merges $I$ and $J$ into a single Hamilton cycle $V$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Because $S=-S\subseteq A\setminus\{0\}$ has size six, the number of involutions in $S$ is $6$, $4$, $2$, or $0$. These four cases are established unconditionally by Proposition~\ref{prop:sixinv}, Corollary~\ref{cor:fourinv}, Theorem~\ref{thm:twoinv}, and Theorem~\ref{thm:zeroinv}, respectively.
+\end{proof}
+
+\section{Higher valencies and finite census through order 64}\label{sec:census}
+
+The small-fibre base cases $m=1$ ($|A|\le 16$) in Theorem~\ref{thm:fibres} and $n=24$ of $(3,4,6)$ in Theorem~\ref{thm:gcd3} draw on our complete finite census of all connected simple six-regular abelian presentations of order $7\le n\le 64$, spanning all $110$ invariant-factor group types $1<d_1\mid\cdots\mid d_r$ ($\prod d_i=n$). Table~\ref{tab:census} records the verified symmetry representative counts and labelled connection-set counts on a fixed model of each group.
+
+\begin{table}[ht]
+\centering\small
+\caption{Complete census of connected simple six-regular abelian presentations of order $7\le n\le 64$.}
+\label{tab:census}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Involutions in $S$ & Verified symmetry representatives & Connected labelled connection sets \\
+\midrule
+$0$ & $6{,}385$ & $107{,}894$ \\
+$2$ & $537$ & $54{,}429$ \\
+$4$ & $61$ & $262{,}500$ \\
+$6$ & $10$ & $28{,}586{,}411$ \\
+\midrule
+\textbf{Total} & $\mathbf{6{,}993}$ & $\mathbf{29{,}011{,}234}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each group $\prod_{i=1}^r\mathbb{Z}_{d_i}$ is encoded in mixed radix; for $0,2,4$ involutions we partition connected candidates into orbits under coordinate unit scalings and coordinate shears $x_j\mapsto x_j+(d_j/\gcd(d_i,d_j))x_i\pmod{d_j}$ ($i\neq j$), and for $6$ involutions we use Proposition~\ref{prop:sixinv}. As an independent completeness audit, signed inclusion--exclusion over all maximal subgroups (kernels of normalized nonzero maps $A\to\mathbb{F}_p$, $p\mid n$) matches the sum of orbit sizes individually for every one of the $110$ groups and every involution count $j\in\{0,2,4,6\}$.
+
+For higher even valencies on circulants, partitioning the inverse pairs into generating blocks of sizes $1$, $2$, or $3$ yields a Hamilton decomposition immediately via~\cite{BFM89} and Theorem~\ref{thm:circulants}. When no such block partition exists, a periodic cut-extension lemma supplies infinite families (and an independent verification of all six-regular circulants with positive jumps $\max D\le 20$).
+
+\begin{lemma}[Inserting vertices at a cut]\label{lem:cut}
+Let $D=\{d_1,\dots,d_k\}$ be distinct positive integers, $n>2\max D$, and $L$ a positive common multiple of $D$. If $\Circ(n;D)$ admits a Hamilton decomposition in which every crossing edge $\{n-d_j+s,s\}$ ($0\le s<d_j$, $1\le j\le k$) receives colour $j$, then $\Circ(n+L;D)$ admits a Hamilton decomposition with the same cut-colouring property.
+\end{lemma}
+
+\begin{proof}
+Replace each crossing edge $\{n-d_j+s,s\}$ by the path $n-d_j+s,\ n+s,\ n+s+d_j,\ \dots,\ n+L-d_j+s,\ s$ of colour $j$. For each $j$, the $d_j$ internal progressions partition $\{n,\dots,n+L-1\}$ by residue modulo $d_j$, inserting every new vertex once into colour $j$'s cycle while keeping all edge jumps valid and distinct ($n+L>2\max D$) and preserving the cut colouring.
+\end{proof}
+
+Applying Lemma~\ref{lem:cut}, \texttt{verifiers/verify\_baseline.py} independently verifies all $1{,}250$ surviving bounded-jump sextic residues across the $997$ primitive triples with $\max D\le 20$, as well as the infinite valency-eight family $\Circ(n;2,3,9,15)$ ($n>30$, $6\mid n$, period $L=90$, $15$ base orders $36,42,\dots,120$). For illustration, the three cut-compatible ternary certificates for $D=\{2,3,9\}$ ($P=18$, assigning jump $d_j$ ternary digit $j-1\in\{0,1,2\}$ on crossing edges) covering all $n\equiv 0\pmod 6$ with $n>18$ are:
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}
+\toprule
+Starting order $n$ & Cut-compatible ternary certificate (hexadecimal) \\
+\midrule
+$24$ & \hex{a67e842535d5b0f9bcf7ed0e8ab8} \\
+$30$ & \hex{c890cdbbf4dec3eeac8b3b57f0fcf0a7a14} \\
+$36$ & \hex{13445882cbd38a190741605914b0e068d23a3c60520} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Proof dependencies, verification, and author contributions}\label{sec:verif}
+
+We separate the ingredients of Theorem~\ref{thm:main} explicitly by their computational dependencies:
+\begin{itemize}
+\item \emph{Purely analytic (using the cited published theorems~\cite{BFM89,Dean06,WLK09,Westlund12,Westlund14}):} Lemma~\ref{lem:mirror}, the classification and spectral separation of the ten six-involution classes in Proposition~\ref{prop:sixinv}, the cut-and-cap and mixed-cut two-layer insertion reductions of Lemma~\ref{lem:bundle} and Theorem~\ref{thm:twoinv}, Theorem~\ref{thm:pairwise}, the $(2,h,h)$ branch of Theorem~\ref{thm:gcd2}, the $n\ge 36$ $(3,4,6)$ and $|H|>16$ branches of Theorem~\ref{thm:gcd3}, the entire $(4,h,2h)$ four-sheet construction of Theorem~\ref{thm:circulants}, the $|U|>16$ nested and $|U|\ge 6$ equal-index branches of Proposition~\ref{prop:noncyclic3}, Corollaries~\ref{cor:sylow}--\ref{cor:resquot}, Proposition~\ref{prop:obstructions}, Lemma~\ref{lem:strip}, and the entire proof of Theorem~\ref{thm:zeroinv} across all eight residual noncyclic sub-branches.
+\item \emph{Dependent on exact machine-verified finite seeds:}
+\begin{enumerate}
+\item Theorem~\ref{thm:fibres}: the $1{,}300$ transverse small-fibre starting seeds for $5\le w\le 16$ together with the $m=1$ small-order cases $|A|\le 16$ from Section~\ref{sec:census} (used in Corollary~\ref{cor:fourinv}, Theorem~\ref{thm:twoinv}, and the short-fibre branches of Theorems~\ref{thm:gcd2}, \ref{thm:gcd3}, \ref{thm:zeroinv}, and Proposition~\ref{prop:noncyclic3});
+\item Proposition~\ref{prop:sixinv}: the $10$ six-involution Hamilton certificates in Table~\ref{tab:sixinv};
+\item Theorem~\ref{thm:gcd3}: the single order-$24$ instance of $(3,4,6)$ from Section~\ref{sec:census};
+\item Lemma~\ref{lem:bundle}: the $112$ quartic Hamilton decompositions of $F(k_0,l_0;p,q)$ across $\mathcal{L}\times E^2$.
+\end{enumerate}
+\end{itemize}
+
+All finite proof dependencies, census orbits, inclusion--exclusion audits, constructive replays, and stress tests are checked offline by the pure-Python standard-library suite invoked via \texttt{verify\_all.py} in the companion repository \href{https://github.com/zxcipo753/alspach-six-regular-abelian-cayley}{alspach-six-regular-abelian-cayley} (using exact integer arithmetic, zero floating-point operations, and explicit \texttt{RuntimeError} guards with zero bare \texttt{assert} statements). Both
+\[
+  \texttt{python3 -I -B verify\_all.py} \qquad\text{and}\qquad \texttt{python3 -O -I -B verify\_all.py}
+\]
+produce byte-identical standard output ending in \texttt{PASS}. Specifically:
+\begin{itemize}
+\item \texttt{verifiers/verify\_baseline.py} verifies all $6{,}993$ census representatives through order $64$ (with prime-index inclusion--exclusion matching all $29{,}011{,}234$ labelled sets), all $1{,}300$ transverse quartic-fibre seeds plus $2$-, $4$-, and $94$-layer expansions, all $37$ hexadecimal certificates parsed directly from this manuscript source (Tables~\ref{tab:fourinv} and~\ref{tab:sixinv} and Section~\ref{sec:census}), all circulant and noncyclic three-sheet constructive replays, the bounded-jump and valency-eight cut seeds, and concrete obstruction checks.
+\item \texttt{verifiers/verify\_full\_closure.py} constructs and independently verifies all $112$ bundle seeds $F(k_0,l_0;p,q)$, all $320$ explicit two-layer and four-layer mixed-cut insertions, $28$ end-to-end two-involution Cayley graphs across orders $68\text{--}512$ (both simple and doubled quotients), $34$ targeted zero-involution stress instances across orders $72\text{--}512$ (explicitly asserting coverage of all $8$ residual sub-branches including the reversed-origin $P=r-1$ branch and rank-$3$ parity-obstructed families), $625$ deduplicated sampled residual presentations across $25$ distinct noncyclic isomorphism types of order $68\text{--}256$, and a deterministic exhaustive audit of every connected simple presentation escaping the closed-form prior criteria across six distinct noncyclic groups ($C_2\times C_{30}$, $C_2\times C_{34}$, $C_2\times C_{36}$, $C_2^2\times C_{18}$, $C_4\times C_{20}$, $C_2^2\times C_{20}$: $5{,}248$ zero-involution and $16{,}392$ two-involution presentations, $21{,}640$ total, exercising all $8$ residual zero-involution sub-branches with zero failures).
+\end{itemize}
+
+\paragraph{Author contributions and use of AI.}
+Qian Peng and Peiwei Wu conceived the research program, directed the proof strategy for six-regular abelian Cayley graphs, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begingroup\sloppy
+\begin{thebibliography}{99}
+
+\bibitem{Alspach81}
+B.~Alspach,
+Research Problem~3,
+\doi{10.1016/S0012-365X(81)80029-5}{\emph{Discrete Math.}} \textbf{36} (1981), no.~3, 333.
+
+\bibitem{Alspach84}
+B.~Alspach,
+Research Problem~59,
+\doi{10.1016/0012-365X(84)90041-4}{\emph{Discrete Math.}} \textbf{50} (1984), 115.
+
+\bibitem{ABS90}
+B.~Alspach, J.-C.~Bermond, and D.~Sotteau,
+Decomposition into cycles~I: Hamilton decompositions,
+in \emph{Cycles and Rays}, NATO ASI Ser.~C \textbf{301}, Kluwer, 1990,
+\doi{10.1007/978-94-009-0517-7_2}{pp.~9--18}.
+
+\bibitem{ABD12}
+B.~Alspach, D.~Bryant, and D.~Dyer,
+Paley graphs have Hamilton decompositions,
+\doi{10.1016/j.disc.2011.06.003}{\emph{Discrete Math.}} \textbf{312} (2012), no.~1, 113--118.
+
+\bibitem{ABK13}
+B.~Alspach, D.~Bryant, and D.~L.~Kreher,
+Vertex-transitive graphs of prime-squared order are Hamilton-decomposable,
+\doi{10.1002/jcd.21381}{\emph{J. Combin. Des.}} \textbf{22} (2014), no.~1, 12--25.
+
+\bibitem{ACK13}
+B.~Alspach, C.~Caliskan, and D.~L.~Kreher,
+Orthogonal projection and liftings of Hamilton-decomposable Cayley graphs on abelian groups,
+\doi{10.1016/j.disc.2013.03.005}{\emph{Discrete Math.}} \textbf{313} (2013), no.~13, 1475--1489.
+
+\bibitem{ADK06}
+B.~Alspach, D.~Dyer, and D.~L.~Kreher,
+On isomorphic factorizations of circulant graphs,
+\doi{10.1002/jcd.20080}{\emph{J. Combin. Des.}} \textbf{14} (2006), no.~5, 406--414.
+
+\bibitem{AS82}
+J.~Aubert and B.~Schneider,
+D\'ecomposition de la somme cart\'esienne d'un cycle et de l'union de deux cycles hamiltoniens en cycles hamiltoniens,
+\doi{10.1016/0012-365X(82)90163-7}{\emph{Discrete Math.}} \textbf{38} (1982), no.~1, 7--16.
+
+\bibitem{Bermond78}
+J.-C.~Bermond,
+Hamiltonian decompositions of graphs, directed graphs and hypergraphs,
+\doi{10.1016/S0167-5060(08)70494-1}{\emph{Ann. Discrete Math.}} \textbf{3} (1978), 21--28.
+
+\bibitem{BFM89}
+J.-C.~Bermond, O.~Favaron, and M.~Mah\'eo,
+Hamiltonian decomposition of Cayley graphs of degree~$4$,
+\doi{10.1016/0095-8956(89)90040-3}{\emph{J. Combin. Theory Ser.~B}} \textbf{46} (1989), no.~2, 142--153.
+
+\bibitem{BHP14}
+D.~Bryant, D.~Horsley, and W.~Pettersson,
+Cycle decompositions~V: Complete graphs into cycles of arbitrary lengths,
+\doi{10.1112/plms/pdt051}{\emph{Proc. Lond. Math. Soc. (3)}} \textbf{108} (2014), no.~5, 1153--1192.
+
+\bibitem{BM09}
+D.~Bryant and G.~Martin,
+Some results on decompositions of low degree circulant graphs,
+\emph{Australas. J. Combin.} \textbf{45} (2009), 251--261.
+
+\bibitem{Dean06}
+M.~Dean,
+On Hamilton cycle decomposition of $6$-regular circulant graphs,
+\doi{10.1007/s00373-006-0657-0}{\emph{Graphs Combin.}} \textbf{22} (2006), no.~3, 331--340.
+
+\bibitem{Dean07}
+M.~Dean,
+Hamilton cycle decomposition of $6$-regular circulants of odd order,
+\doi{10.1002/jcd.20118}{\emph{J. Combin. Des.}} \textbf{15} (2007), no.~2, 91--97.
+
+\bibitem{FLL96}
+C.~Fan, D.~R.~Lick, and J.~Liu,
+Pseudo-cartesian product and Hamiltonian decompositions of Cayley graphs on abelian groups,
+\doi{10.1016/0012-365X(95)00035-U}{\emph{Discrete Math.}} \textbf{158} (1996), no.~1--3, 49--62.
+
+\bibitem{Kreher11}
+D.~L.~Kreher,
+\href{https://pages.mtu.edu/~kreher/ResearchWebsites/HDCGAG/HDCGAG.html}{Hamilton decompositions of Cayley graphs on Abelian groups},
+project page, Michigan Technological University (26~September~2011).
+
+\bibitem{Liu94}
+J.~Liu,
+Hamiltonian decompositions of Cayley graphs on Abelian groups,
+\doi{10.1016/0012-365X(94)90381-6}{\emph{Discrete Math.}} \textbf{131} (1994), no.~1--3, 163--171.
+
+\bibitem{Liu96}
+J.~Liu,
+Hamiltonian decompositions of Cayley graphs on Abelian groups of odd order,
+\doi{10.1006/jctb.1996.0007}{\emph{J. Combin. Theory Ser.~B}} \textbf{66} (1996), no.~1, 75--86.
+
+\bibitem{Liu03}
+J.~Liu,
+Hamiltonian decompositions of Cayley graphs on abelian groups of even order,
+\doi{10.1016/S0095-8956(03)00033-9}{\emph{J. Combin. Theory Ser.~B}} \textbf{88} (2003), no.~2, 305--321.
+
+\bibitem{Stong91}
+R.~A.~Stong,
+Hamilton decompositions of Cartesian products of graphs,
+\doi{10.1016/0012-365X(91)90354-5}{\emph{Discrete Math.}} \textbf{90} (1991), no.~2, 169--190.
+
+\bibitem{Westlund10}
+E.~E.~Westlund,
+\emph{Hamilton decompositions of $6$-regular abelian Cayley graphs},
+Ph.D. dissertation, Michigan Technological University, 2010;
+\doi{10.37099/mtu.dc.etds/206}{DOI:10.37099/mtu.dc.etds/206}.
+
+\bibitem{Westlund12}
+E.~E.~Westlund,
+Hamilton decompositions of certain $6$-regular Cayley graphs on Abelian groups with a cyclic subgroup of index two,
+\doi{10.1016/j.disc.2012.07.017}{\emph{Discrete Math.}} \textbf{312} (2012), no.~22, 3228--3235.
+
+\bibitem{Westlund14}
+E.~E.~Westlund,
+Hamilton decompositions of $6$-regular Cayley graphs on even Abelian groups with involution-free connection sets,
+\doi{10.1016/j.disc.2014.05.003}{\emph{Discrete Math.}} \textbf{331} (2014), 117--132.
+
+\bibitem{WLK09}
+E.~E.~Westlund, J.~Liu, and D.~L.~Kreher,
+$6$-regular Cayley graphs on abelian groups of odd order are Hamiltonian decomposable,
+\doi{10.1016/j.disc.2009.03.043}{\emph{Discrete Math.}} \textbf{309} (2009), no.~16, 5106--5110.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

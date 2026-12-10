@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "resource_type": {
+      "id": "publication-preprint"
+    },
+    "title": "Hamilton decompositions of six-regular abelian Cayley graphs",
+    "publication_date": "2026-12-11",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0009-2486-2485"
+            }
+          ]
+        },
+        "affiliations": []
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Peiwei",
+          "family_name": "Wu",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0008-3096-1669"
+            }
+          ]
+        },
+        "affiliations": []
+      }
+    ],
+    "publisher": "Zenodo",
+    "version": "1.0.0",
+    "description": "<p>Every connected simple six-regular Cayley graph Cay(A, S) on a finite abelian group A decomposes into three edge-disjoint Hamilton cycles, resolving the valency-six case of Alspach's 1984 conjecture (Research Problem 59) across all finite abelian groups and all inverse-closed generating sets of size six.</p><p>The proof handles all four possible involution counts in S. Six involutions are classified into ten pairwise non-isomorphic graphs in F₂ʳ (3 ≤ r ≤ 6) with explicit Hamilton decompositions, and four involutions follow at every order and twist from a mirror-extension lemma for transverse quartic fibres of order at most 16. For two involutions, whenever both non-involution directions generate subgroups of order exceeding 16 with the involution subgroup E ≅ C₂ × C₂, quotienting by E reduces the graph to a general twisted C₄-bundle theorem over two Hamilton cycles on N ≥ 5 fibres: capping one cut cycle produces the third Hamilton cycle directly, and mixed-cut two-layer insertion reduces the residual quartic normal form F(k, l; p, q) to 112 finite seeds. For involution-free presentations, we resolve all connected six-regular circulants and the unrestricted doubled-triangle three-sheet quotient, reducing every remaining noncyclic presentation to a cyclic subgroup K with A/K ∈ {C₂, C₄, C₂ × C₂} and double-containment at each direction. Alternating layer-strip switching combined with differently shifted horizontal squares and a coherent recoloured-edge or opposite-cyclic-order finish switch closes every remaining branch, including the rank-three family dim_{F₂}(A/2A) = 3 obstructed against doubled-cube lifts and ordinary edge-disjoint square switches.</p>",
+    "rights": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ],
+    "subjects": [
+      {
+        "subject": "Alspach's conjecture"
+      },
+      {
+        "subject": "Hamilton decompositions"
+      },
+      {
+        "subject": "Abelian Cayley graphs"
+      },
+      {
+        "subject": "Six-regular graphs"
+      },
+      {
+        "subject": "Circulant graphs"
+      },
+      {
+        "subject": "Graph factorizations"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/zxcipo753/alspach-six-regular-abelian-cayley/releases/tag/v1.0.0",
+        "scheme": "url",
+        "relation_type": {
+          "id": "issupplementto"
+        }
+      }
+    ]
+  },
+  "files": {
+    "enabled": true,
+    "default_preview": "alspach_six_regular_abelian_cayley.pdf"
+  }
+}
