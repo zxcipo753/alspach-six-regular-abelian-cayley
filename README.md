@@ -2,7 +2,7 @@
 
 **Qian Peng and Peiwei Wu** · December 11, 2026
 
-[Manuscript (PDF)](alspach_six_regular_abelian_cayley.pdf) · [LaTeX source](alspach_six_regular_abelian_cayley.tex) · [Zenodo (v1.0.0)](https://doi.org/10.5281/zenodo.25071138) · [Zenodo (latest)](https://doi.org/10.5281/zenodo.25071137)
+[Manuscript (PDF)](alspach_six_regular_abelian_cayley.pdf) · [LaTeX source](alspach_six_regular_abelian_cayley.tex) · [Zenodo (latest)](https://doi.org/10.5281/zenodo.25071137)
 
 Every connected simple six-regular Cayley graph $\mathrm{Cay}(A,S)$ on a finite abelian group $A$ decomposes into three edge-disjoint Hamilton cycles, resolving the valency-six case of Alspach's 1984 conjecture (Research Problem 59) across all finite abelian groups and all inverse-closed generating sets $S\subseteq A\setminus\{0\}$ of size six.
 
