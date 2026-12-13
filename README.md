@@ -2,7 +2,7 @@
 
 **Qian Peng and Peiwei Wu** · December 14, 2026
 
-[Manuscript (PDF)](alspach_six_regular_abelian_cayley.pdf) · [LaTeX source](alspach_six_regular_abelian_cayley.tex) · [Lean 4 package](lean/) · [Zenodo (latest)](https://doi.org/10.5281/zenodo.25071137)
+[Manuscript (PDF)](alspach_six_regular_abelian_cayley.pdf) · [LaTeX source](alspach_six_regular_abelian_cayley.tex) · [Lean 4 package](lean/) · [Zenodo (v1.2.0)](https://doi.org/10.5281/zenodo.25157893) · [Zenodo (latest)](https://doi.org/10.5281/zenodo.25071137)
 
 > **4/4 Quadruple-Kernel Lean 4 + Rust `nanoda_bin` Verified (`PASS_4K`):** Pure zero-Mathlib Lean 4.35.0 formalization package `AlspachSixReg` under [`lean/`](lean/) (`external_packages: []`): `50` `.lean` files, `40,015` lines, `3,702` public theorems, `32` explicit audit targets (including definitional `rfl` specification gates and `AlspachSixReg.Audit.verified_bundle`), `0 sorry`, `0 custom axioms`, `0 native_decide`, standard Lean axioms `[propext, Classical.choice, Quot.sound]` only, independently verified across `lake --wfail build` (`0` errors, `0` warnings), `leanchecker --from-export` (`1,203.12s`), `leanchecker-paranoid --from-export` (`1,482.86s`), and Rust `nanoda_bin` (`15,984` exported declarations / `9,455` theorems, `335.75s`, `0` errors). Unconditionally proves the six- and four-involution cases, twisted $C_4$-bundle theorem and all $112$ finite seeds, small-quartic fibre certificates, involution-count split, and noncyclic quotient reduction; proves the full classification parameterized explicitly over the five cited classical literature baselines (`ClassicalAlspachBaselines` / `BFM89Hypothesis`).
 

@@ -16,8 +16,11 @@ contact:
     given-names: Qian
     email: qianpeng@student.unimelb.edu.au
 repository-code: "https://github.com/zxcipo753/alspach-six-regular-abelian-cayley"
-doi: "10.5281/zenodo.25071137"
+doi: "10.5281/zenodo.25157893"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25157893"
+    description: "Zenodo version 1.2.0 archive"
   - type: doi
     value: "10.5281/zenodo.25071137"
     description: "Zenodo concept DOI (all versions)"
@@ -30,4 +33,4 @@ preferred-citation:
   authors: *authors
   year: 2026
   version: "1.2.0"
-  doi: "10.5281/zenodo.25071137"
+  doi: "10.5281/zenodo.25157893"
