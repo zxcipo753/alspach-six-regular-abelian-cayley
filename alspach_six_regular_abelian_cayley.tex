@@ -31,7 +31,7 @@
 \author{Qian Peng\thanks{Corresponding author.
 \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}
 \qquad Peiwei Wu}
-\date{December 11, 2026}
+\date{December 14, 2026}
 
 \begin{document}
 \maketitle
@@ -833,8 +833,11 @@ The verification totals and the roles of the two computations are as follows.
 Here the residual tests concern the structural exits of the constructions, not removal of every graph already present in an order census. The enumeration totals are $5{,}248$ involution-free and $16{,}392$ two-involution presentations, or $21{,}640$ in all. These tests exercise the constructions on group models; they are not additional finite assumptions in the proof for unbounded orders.
 \end{itemize}
 
+\paragraph{Lean~4 formalization.}
+Alongside the Python suite, the \nolinkurl{lean/} directory of the companion repository contains the zero-Mathlib Lean~4.35.0 formalization package {\small\texttt{AlspachSixReg}} ($50$ source files, $40{,}015$ lines, zero {\small\texttt{sorry}}, zero custom axioms, and zero {\small\texttt{native\_decide}}). All $3{,}702$ public theorems and $32$ explicit audit targets---including definitional {\small\texttt{rfl}} specification gates and the top-level conjunction {\small\texttt{AlspachSixReg.\allowbreak Audit.\allowbreak verified\_\allowbreak bundle}}---depend only on the three standard Lean axioms {\small\texttt{propext}}, {\small\texttt{Classical.choice}}, and {\small\texttt{Quot.sound}}, and pass four independent kernels: {\small\texttt{lake {-}{-}wfail build}} (zero errors, zero warnings), {\small\texttt{leanchecker {-}{-}from-export}}, {\small\texttt{leanchecker-paranoid {-}{-}from-export}}, and the Rust kernel {\small\texttt{nanoda\_bin}} ($15{,}984$ exported declarations, zero errors). Unconditionally, the package proves the six- and four-involution cases ({\small\texttt{prop4\_\allowbreak six\_\allowbreak involutions}}, {\small\texttt{cor4\_\allowbreak four\_\allowbreak involutions}}), the twisted $C_4$-bundle theorem and its $112$ finite seeds ({\small\texttt{lemma\_\allowbreak twisted\_\allowbreak c4\_\allowbreak bundle}}, {\small\texttt{fgraph\_\allowbreak all}}), the small-quartic fibre certificate theorem ({\small\texttt{theorem2\_\allowbreak small\_\allowbreak quartic\_\allowbreak fibres}}), the involution-count split, and the noncyclic quotient reduction ({\small\texttt{ZeroInv.\allowbreak residual\_\allowbreak quotients}}). Parameterized explicitly over the cited classical literature baselines {\small\texttt{ClassicalAlspachBaselines}} (comprising {\small\texttt{BFM89Hypothesis}} for~\cite{BFM89} together with~\cite{WLK09,Dean06,Westlund12,Westlund14}), it proves the two-involution closure ({\small\texttt{theorem\_\allowbreak two\_\allowbreak involutions}}), all six-regular circulants ({\small\texttt{section4\_\allowbreak circulants}}), the involution-free closure ({\small\texttt{theorem\_\allowbreak zero\_\allowbreak involutions}}), and the full classification {\small\texttt{alspach\_\allowbreak six\_\allowbreak regular\_\allowbreak abelian\_\allowbreak cayley}} (Theorem~\ref{thm:main}). The replay script \nolinkurl{lean/check_lean.py} and kernel audit reports are included in the repository, and the compressed proof export archive is distributed with the repository release.
+
 \paragraph{Author contributions and use of AI.}
-Qian Peng and Peiwei Wu conceived the research program, directed the proof strategy for six-regular abelian Cayley graphs, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
 
 \begingroup\sloppy
 \begin{thebibliography}{99}

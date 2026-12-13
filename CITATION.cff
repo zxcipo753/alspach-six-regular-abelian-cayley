@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Please cite this preprint when using these results or verification programs."
+message: "Please cite this preprint when using these results, Lean 4 formalization, or verification programs."
 title: "Hamilton decompositions of six-regular abelian Cayley graphs"
-version: "1.1.0"
-date-released: 2026-12-11
+version: "1.2.0"
+date-released: 2026-12-14
 authors: &authors
   - family-names: Peng
     given-names: Qian
@@ -16,11 +16,8 @@ contact:
     given-names: Qian
     email: qianpeng@student.unimelb.edu.au
 repository-code: "https://github.com/zxcipo753/alspach-six-regular-abelian-cayley"
-doi: "10.5281/zenodo.25073871"
+doi: "10.5281/zenodo.25071137"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25073871"
-    description: "Zenodo version 1.1.0 archive"
   - type: doi
     value: "10.5281/zenodo.25071137"
     description: "Zenodo concept DOI (all versions)"
@@ -32,5 +29,5 @@ preferred-citation:
   title: "Hamilton decompositions of six-regular abelian Cayley graphs"
   authors: *authors
   year: 2026
-  version: "1.1.0"
-  doi: "10.5281/zenodo.25073871"
+  version: "1.2.0"
+  doi: "10.5281/zenodo.25071137"

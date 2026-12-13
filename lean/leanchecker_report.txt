@@ -1,0 +1,6 @@
+AlspachSixReg leanchecker --from-export
+Lean v4.35.0
+Export SHA-256: b4a428f5976e71ed48da158edbf1329f61944b7559093f77d350b2b19e88de40
+Exit code: 0
+Seconds: 1203.12
+Lean default kernel accepts the solution
